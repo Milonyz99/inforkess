@@ -1,0 +1,343 @@
+Provinsi,Jenis Fasilitas Kesehatan,Jenis SDM,Jumlah
+Aceh,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,49
+Aceh,Puskesmas,Tenaga Psikologi Klinis,14
+Aceh,Puskesmas,Tenaga Keterapian Fisik,21
+Aceh,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,23
+Aceh,Rumah Sakit,Tenaga Psikologi Klinis,14
+Aceh,Rumah Sakit,Tenaga Keterapian Fisik,16
+Aceh,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,19
+Aceh,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,5
+Aceh,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,8
+Sumatera Utara,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,86
+Sumatera Utara,Puskesmas,Tenaga Psikologi Klinis,45
+Sumatera Utara,Puskesmas,Tenaga Keterapian Fisik,66
+Sumatera Utara,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,52
+Sumatera Utara,Rumah Sakit,Tenaga Psikologi Klinis,27
+Sumatera Utara,Rumah Sakit,Tenaga Keterapian Fisik,43
+Sumatera Utara,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,43
+Sumatera Utara,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,16
+Sumatera Utara,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,24
+Sumatera Barat,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,53
+Sumatera Barat,Puskesmas,Tenaga Psikologi Klinis,14
+Sumatera Barat,Puskesmas,Tenaga Keterapian Fisik,29
+Sumatera Barat,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,30
+Sumatera Barat,Rumah Sakit,Tenaga Psikologi Klinis,11
+Sumatera Barat,Rumah Sakit,Tenaga Keterapian Fisik,12
+Sumatera Barat,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,20
+Sumatera Barat,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,6
+Sumatera Barat,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,7
+Riau,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,34
+Riau,Puskesmas,Tenaga Psikologi Klinis,24
+Riau,Puskesmas,Tenaga Keterapian Fisik,26
+Riau,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,32
+Riau,Rumah Sakit,Tenaga Psikologi Klinis,14
+Riau,Rumah Sakit,Tenaga Keterapian Fisik,15
+Riau,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,20
+Riau,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,7
+Riau,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,9
+Kepulauan Riau,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,54
+Kepulauan Riau,Puskesmas,Tenaga Psikologi Klinis,22
+Kepulauan Riau,Puskesmas,Tenaga Keterapian Fisik,30
+Kepulauan Riau,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,28
+Kepulauan Riau,Rumah Sakit,Tenaga Psikologi Klinis,14
+Kepulauan Riau,Rumah Sakit,Tenaga Keterapian Fisik,11
+Kepulauan Riau,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,13
+Kepulauan Riau,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,6
+Kepulauan Riau,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,6
+Jambi,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,38
+Jambi,Puskesmas,Tenaga Psikologi Klinis,15
+Jambi,Puskesmas,Tenaga Keterapian Fisik,21
+Jambi,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,29
+Jambi,Rumah Sakit,Tenaga Psikologi Klinis,11
+Jambi,Rumah Sakit,Tenaga Keterapian Fisik,14
+Jambi,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,13
+Jambi,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,6
+Jambi,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,11
+Sumatera Selatan,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,49
+Sumatera Selatan,Puskesmas,Tenaga Psikologi Klinis,22
+Sumatera Selatan,Puskesmas,Tenaga Keterapian Fisik,20
+Sumatera Selatan,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,31
+Sumatera Selatan,Rumah Sakit,Tenaga Psikologi Klinis,10
+Sumatera Selatan,Rumah Sakit,Tenaga Keterapian Fisik,14
+Sumatera Selatan,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,20
+Sumatera Selatan,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,8
+Sumatera Selatan,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,9
+Kepulauan Bangka Belitung,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,17
+Kepulauan Bangka Belitung,Puskesmas,Tenaga Psikologi Klinis,8
+Kepulauan Bangka Belitung,Puskesmas,Tenaga Keterapian Fisik,10
+Kepulauan Bangka Belitung,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,8
+Kepulauan Bangka Belitung,Rumah Sakit,Tenaga Psikologi Klinis,3
+Kepulauan Bangka Belitung,Rumah Sakit,Tenaga Keterapian Fisik,4
+Kepulauan Bangka Belitung,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,5
+Kepulauan Bangka Belitung,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,2
+Kepulauan Bangka Belitung,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,4
+Bengkulu,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,55
+Bengkulu,Puskesmas,Tenaga Psikologi Klinis,18
+Bengkulu,Puskesmas,Tenaga Keterapian Fisik,27
+Bengkulu,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,25
+Bengkulu,Rumah Sakit,Tenaga Psikologi Klinis,15
+Bengkulu,Rumah Sakit,Tenaga Keterapian Fisik,14
+Bengkulu,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,14
+Bengkulu,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,6
+Bengkulu,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,9
+Lampung,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,39
+Lampung,Puskesmas,Tenaga Psikologi Klinis,21
+Lampung,Puskesmas,Tenaga Keterapian Fisik,31
+Lampung,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,25
+Lampung,Rumah Sakit,Tenaga Psikologi Klinis,10
+Lampung,Rumah Sakit,Tenaga Keterapian Fisik,19
+Lampung,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,16
+Lampung,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,5
+Lampung,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,6
+DKI Jakarta,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,92
+DKI Jakarta,Puskesmas,Tenaga Psikologi Klinis,58
+DKI Jakarta,Puskesmas,Tenaga Keterapian Fisik,78
+DKI Jakarta,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,69
+DKI Jakarta,Rumah Sakit,Tenaga Psikologi Klinis,24
+DKI Jakarta,Rumah Sakit,Tenaga Keterapian Fisik,37
+DKI Jakarta,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,55
+DKI Jakarta,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,19
+DKI Jakarta,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,30
+Jawa Barat,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,146
+Jawa Barat,Puskesmas,Tenaga Psikologi Klinis,38
+Jawa Barat,Puskesmas,Tenaga Keterapian Fisik,75
+Jawa Barat,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,80
+Jawa Barat,Rumah Sakit,Tenaga Psikologi Klinis,33
+Jawa Barat,Rumah Sakit,Tenaga Keterapian Fisik,34
+Jawa Barat,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,46
+Jawa Barat,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,14
+Jawa Barat,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,22
+Banten,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,117
+Banten,Puskesmas,Tenaga Psikologi Klinis,69
+Banten,Puskesmas,Tenaga Keterapian Fisik,81
+Banten,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,62
+Banten,Rumah Sakit,Tenaga Psikologi Klinis,32
+Banten,Rumah Sakit,Tenaga Keterapian Fisik,32
+Banten,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,52
+Banten,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,23
+Banten,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,20
+Jawa Tengah,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,130
+Jawa Tengah,Puskesmas,Tenaga Psikologi Klinis,58
+Jawa Tengah,Puskesmas,Tenaga Keterapian Fisik,52
+Jawa Tengah,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,83
+Jawa Tengah,Rumah Sakit,Tenaga Psikologi Klinis,33
+Jawa Tengah,Rumah Sakit,Tenaga Keterapian Fisik,46
+Jawa Tengah,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,43
+Jawa Tengah,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,13
+Jawa Tengah,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,21
+DI Yogyakarta,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,32
+DI Yogyakarta,Puskesmas,Tenaga Psikologi Klinis,25
+DI Yogyakarta,Puskesmas,Tenaga Keterapian Fisik,30
+DI Yogyakarta,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,32
+DI Yogyakarta,Rumah Sakit,Tenaga Psikologi Klinis,11
+DI Yogyakarta,Rumah Sakit,Tenaga Keterapian Fisik,11
+DI Yogyakarta,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,19
+DI Yogyakarta,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,9
+DI Yogyakarta,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,7
+Jawa Timur,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,119
+Jawa Timur,Puskesmas,Tenaga Psikologi Klinis,40
+Jawa Timur,Puskesmas,Tenaga Keterapian Fisik,76
+Jawa Timur,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,83
+Jawa Timur,Rumah Sakit,Tenaga Psikologi Klinis,25
+Jawa Timur,Rumah Sakit,Tenaga Keterapian Fisik,39
+Jawa Timur,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,43
+Jawa Timur,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,16
+Jawa Timur,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,28
+Bali,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,43
+Bali,Puskesmas,Tenaga Psikologi Klinis,17
+Bali,Puskesmas,Tenaga Keterapian Fisik,25
+Bali,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,31
+Bali,Rumah Sakit,Tenaga Psikologi Klinis,10
+Bali,Rumah Sakit,Tenaga Keterapian Fisik,13
+Bali,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,20
+Bali,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,8
+Bali,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,8
+Nusa Tenggara Barat,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,45
+Nusa Tenggara Barat,Puskesmas,Tenaga Psikologi Klinis,16
+Nusa Tenggara Barat,Puskesmas,Tenaga Keterapian Fisik,21
+Nusa Tenggara Barat,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,24
+Nusa Tenggara Barat,Rumah Sakit,Tenaga Psikologi Klinis,13
+Nusa Tenggara Barat,Rumah Sakit,Tenaga Keterapian Fisik,12
+Nusa Tenggara Barat,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,13
+Nusa Tenggara Barat,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,5
+Nusa Tenggara Barat,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,9
+Nusa Tenggara Timur,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,38
+Nusa Tenggara Timur,Puskesmas,Tenaga Psikologi Klinis,25
+Nusa Tenggara Timur,Puskesmas,Tenaga Keterapian Fisik,30
+Nusa Tenggara Timur,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,20
+Nusa Tenggara Timur,Rumah Sakit,Tenaga Psikologi Klinis,10
+Nusa Tenggara Timur,Rumah Sakit,Tenaga Keterapian Fisik,16
+Nusa Tenggara Timur,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,13
+Nusa Tenggara Timur,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,6
+Nusa Tenggara Timur,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,11
+Kalimantan Barat,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,47
+Kalimantan Barat,Puskesmas,Tenaga Psikologi Klinis,20
+Kalimantan Barat,Puskesmas,Tenaga Keterapian Fisik,29
+Kalimantan Barat,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,32
+Kalimantan Barat,Rumah Sakit,Tenaga Psikologi Klinis,10
+Kalimantan Barat,Rumah Sakit,Tenaga Keterapian Fisik,11
+Kalimantan Barat,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,15
+Kalimantan Barat,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,7
+Kalimantan Barat,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,8
+Kalimantan Tengah,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,51
+Kalimantan Tengah,Puskesmas,Tenaga Psikologi Klinis,22
+Kalimantan Tengah,Puskesmas,Tenaga Keterapian Fisik,32
+Kalimantan Tengah,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,20
+Kalimantan Tengah,Rumah Sakit,Tenaga Psikologi Klinis,11
+Kalimantan Tengah,Rumah Sakit,Tenaga Keterapian Fisik,13
+Kalimantan Tengah,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,19
+Kalimantan Tengah,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,6
+Kalimantan Tengah,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,7
+Kalimantan Selatan,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,44
+Kalimantan Selatan,Puskesmas,Tenaga Psikologi Klinis,19
+Kalimantan Selatan,Puskesmas,Tenaga Keterapian Fisik,21
+Kalimantan Selatan,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,23
+Kalimantan Selatan,Rumah Sakit,Tenaga Psikologi Klinis,15
+Kalimantan Selatan,Rumah Sakit,Tenaga Keterapian Fisik,14
+Kalimantan Selatan,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,19
+Kalimantan Selatan,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,7
+Kalimantan Selatan,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,6
+Kalimantan Timur,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,58
+Kalimantan Timur,Puskesmas,Tenaga Psikologi Klinis,24
+Kalimantan Timur,Puskesmas,Tenaga Keterapian Fisik,32
+Kalimantan Timur,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,34
+Kalimantan Timur,Rumah Sakit,Tenaga Psikologi Klinis,15
+Kalimantan Timur,Rumah Sakit,Tenaga Keterapian Fisik,12
+Kalimantan Timur,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,16
+Kalimantan Timur,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,6
+Kalimantan Timur,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,8
+Kalimantan Utara,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,11
+Kalimantan Utara,Puskesmas,Tenaga Psikologi Klinis,6
+Kalimantan Utara,Puskesmas,Tenaga Keterapian Fisik,11
+Kalimantan Utara,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,8
+Kalimantan Utara,Rumah Sakit,Tenaga Psikologi Klinis,5
+Kalimantan Utara,Rumah Sakit,Tenaga Keterapian Fisik,5
+Kalimantan Utara,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,5
+Kalimantan Utara,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,3
+Kalimantan Utara,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,4
+Sulawesi Utara,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,47
+Sulawesi Utara,Puskesmas,Tenaga Psikologi Klinis,23
+Sulawesi Utara,Puskesmas,Tenaga Keterapian Fisik,20
+Sulawesi Utara,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,24
+Sulawesi Utara,Rumah Sakit,Tenaga Psikologi Klinis,16
+Sulawesi Utara,Rumah Sakit,Tenaga Keterapian Fisik,16
+Sulawesi Utara,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,16
+Sulawesi Utara,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,8
+Sulawesi Utara,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,6
+Gorontalo,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,16
+Gorontalo,Puskesmas,Tenaga Psikologi Klinis,7
+Gorontalo,Puskesmas,Tenaga Keterapian Fisik,10
+Gorontalo,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,7
+Gorontalo,Rumah Sakit,Tenaga Psikologi Klinis,5
+Gorontalo,Rumah Sakit,Tenaga Keterapian Fisik,4
+Gorontalo,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,4
+Gorontalo,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,2
+Gorontalo,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,3
+Sulawesi Tengah,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,38
+Sulawesi Tengah,Puskesmas,Tenaga Psikologi Klinis,16
+Sulawesi Tengah,Puskesmas,Tenaga Keterapian Fisik,31
+Sulawesi Tengah,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,23
+Sulawesi Tengah,Rumah Sakit,Tenaga Psikologi Klinis,13
+Sulawesi Tengah,Rumah Sakit,Tenaga Keterapian Fisik,16
+Sulawesi Tengah,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,15
+Sulawesi Tengah,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,7
+Sulawesi Tengah,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,9
+Sulawesi Selatan,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,57
+Sulawesi Selatan,Puskesmas,Tenaga Psikologi Klinis,17
+Sulawesi Selatan,Puskesmas,Tenaga Keterapian Fisik,28
+Sulawesi Selatan,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,23
+Sulawesi Selatan,Rumah Sakit,Tenaga Psikologi Klinis,11
+Sulawesi Selatan,Rumah Sakit,Tenaga Keterapian Fisik,16
+Sulawesi Selatan,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,14
+Sulawesi Selatan,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,6
+Sulawesi Selatan,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,10
+Sulawesi Barat,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,11
+Sulawesi Barat,Puskesmas,Tenaga Psikologi Klinis,7
+Sulawesi Barat,Puskesmas,Tenaga Keterapian Fisik,11
+Sulawesi Barat,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,12
+Sulawesi Barat,Rumah Sakit,Tenaga Psikologi Klinis,3
+Sulawesi Barat,Rumah Sakit,Tenaga Keterapian Fisik,4
+Sulawesi Barat,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,5
+Sulawesi Barat,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,3
+Sulawesi Barat,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,4
+Sulawesi Tenggara,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,55
+Sulawesi Tenggara,Puskesmas,Tenaga Psikologi Klinis,19
+Sulawesi Tenggara,Puskesmas,Tenaga Keterapian Fisik,20
+Sulawesi Tenggara,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,32
+Sulawesi Tenggara,Rumah Sakit,Tenaga Psikologi Klinis,14
+Sulawesi Tenggara,Rumah Sakit,Tenaga Keterapian Fisik,16
+Sulawesi Tenggara,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,20
+Sulawesi Tenggara,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,8
+Sulawesi Tenggara,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,6
+Maluku,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,18
+Maluku,Puskesmas,Tenaga Psikologi Klinis,6
+Maluku,Puskesmas,Tenaga Keterapian Fisik,9
+Maluku,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,11
+Maluku,Rumah Sakit,Tenaga Psikologi Klinis,3
+Maluku,Rumah Sakit,Tenaga Keterapian Fisik,4
+Maluku,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,4
+Maluku,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,2
+Maluku,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,2
+Maluku Utara,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,16
+Maluku Utara,Puskesmas,Tenaga Psikologi Klinis,8
+Maluku Utara,Puskesmas,Tenaga Keterapian Fisik,7
+Maluku Utara,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,10
+Maluku Utara,Rumah Sakit,Tenaga Psikologi Klinis,3
+Maluku Utara,Rumah Sakit,Tenaga Keterapian Fisik,5
+Maluku Utara,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,7
+Maluku Utara,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,3
+Maluku Utara,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,2
+Papua,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,14
+Papua,Puskesmas,Tenaga Psikologi Klinis,6
+Papua,Puskesmas,Tenaga Keterapian Fisik,6
+Papua,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,10
+Papua,Rumah Sakit,Tenaga Psikologi Klinis,4
+Papua,Rumah Sakit,Tenaga Keterapian Fisik,4
+Papua,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,6
+Papua,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,2
+Papua,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,3
+Papua Barat,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,11
+Papua Barat,Puskesmas,Tenaga Psikologi Klinis,5
+Papua Barat,Puskesmas,Tenaga Keterapian Fisik,10
+Papua Barat,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,11
+Papua Barat,Rumah Sakit,Tenaga Psikologi Klinis,4
+Papua Barat,Rumah Sakit,Tenaga Keterapian Fisik,6
+Papua Barat,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,6
+Papua Barat,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,2
+Papua Barat,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,2
+Papua Selatan,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,13
+Papua Selatan,Puskesmas,Tenaga Psikologi Klinis,8
+Papua Selatan,Puskesmas,Tenaga Keterapian Fisik,10
+Papua Selatan,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,11
+Papua Selatan,Rumah Sakit,Tenaga Psikologi Klinis,5
+Papua Selatan,Rumah Sakit,Tenaga Keterapian Fisik,4
+Papua Selatan,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,4
+Papua Selatan,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,2
+Papua Selatan,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,3
+Papua Tengah,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,18
+Papua Tengah,Puskesmas,Tenaga Psikologi Klinis,6
+Papua Tengah,Puskesmas,Tenaga Keterapian Fisik,9
+Papua Tengah,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,7
+Papua Tengah,Rumah Sakit,Tenaga Psikologi Klinis,5
+Papua Tengah,Rumah Sakit,Tenaga Keterapian Fisik,6
+Papua Tengah,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,7
+Papua Tengah,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,3
+Papua Tengah,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,4
+Papua Pegunungan,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,11
+Papua Pegunungan,Puskesmas,Tenaga Psikologi Klinis,8
+Papua Pegunungan,Puskesmas,Tenaga Keterapian Fisik,7
+Papua Pegunungan,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,11
+Papua Pegunungan,Rumah Sakit,Tenaga Psikologi Klinis,5
+Papua Pegunungan,Rumah Sakit,Tenaga Keterapian Fisik,6
+Papua Pegunungan,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,6
+Papua Pegunungan,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,2
+Papua Pegunungan,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,3
+Papua Barat Daya,Puskesmas,Tenaga Ahli Teknologi Laboratorium Medik,11
+Papua Barat Daya,Puskesmas,Tenaga Psikologi Klinis,8
+Papua Barat Daya,Puskesmas,Tenaga Keterapian Fisik,10
+Papua Barat Daya,Rumah Sakit,Tenaga Ahli Teknologi Laboratorium Medik,8
+Papua Barat Daya,Rumah Sakit,Tenaga Psikologi Klinis,5
+Papua Barat Daya,Rumah Sakit,Tenaga Keterapian Fisik,5
+Papua Barat Daya,Fasilitas Kesehatan Lainnya,Tenaga Ahli Teknologi Laboratorium Medik,5
+Papua Barat Daya,Fasilitas Kesehatan Lainnya,Tenaga Psikologi Klinis,3
+Papua Barat Daya,Fasilitas Kesehatan Lainnya,Tenaga Keterapian Fisik,2

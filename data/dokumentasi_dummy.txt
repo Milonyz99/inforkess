@@ -1,0 +1,37 @@
+DOKUMENTASI DATA DUMMY
+Tugas Kelompok Informatika Kesehatan - Kelompok 1 (M13)
+Data asli: data_asli_kelompok1.csv (342 baris, bersih)
+Data dummy: data_dummy_kelompok1.csv (342 baris + 6 baris duplikat = 348 baris)
+Kesalahan sengaja, 5 jenis, disebar di baris yang berbeda:
+
+Baris 146 di file CSV (data ke-145): Missing value, kolom Jumlah dikosongkan.
+Baris 160 di file CSV (data ke-159): Missing value, kolom Jumlah dikosongkan.
+Baris 55 di file CSV (data ke-54): Missing value, kolom Jumlah dikosongkan.
+Baris 189 di file CSV (data ke-188): Missing value, kolom Jumlah dikosongkan.
+Baris 293 di file CSV (data ke-292): Missing value, kolom Jumlah dikosongkan.
+Baris 74 di file CSV (data ke-73): Missing value, kolom Jumlah dikosongkan.
+Baris 248 di file CSV (data ke-247): Missing value, kolom Jumlah dikosongkan.
+Baris 300 di file CSV (data ke-299): Missing value, kolom Jumlah dikosongkan.
+Baris 230 di file CSV (data ke-229): Format tidak konsisten, kolom Provinsi diubah jadi 'GORONTALO'.
+Baris 338 di file CSV (data ke-337): Format tidak konsisten, kolom Provinsi diubah jadi 'PAPUA BARAT DAYA'.
+Baris 197 di file CSV (data ke-196): Format tidak konsisten, kolom Provinsi diubah jadi 'KALIMANTAN SELATAN'.
+Baris 179 di file CSV (data ke-178): Format tidak konsisten, kolom Provinsi diubah jadi 'kalimantan barat'.
+Baris 167 di file CSV (data ke-166): Format tidak konsisten, kolom Provinsi diubah jadi 'nusa tenggara timur'.
+Baris 277 di file CSV (data ke-276): Format tidak konsisten, kolom Provinsi diubah jadi 'maluku'.
+Baris 48 di file CSV (data ke-47): Format tidak konsisten, kolom Provinsi diubah jadi 'JAMBI'.
+Baris 252 di file CSV (data ke-251): Format tidak konsisten, kolom Provinsi diubah jadi 'SULAWESI SELATAN'.
+Baris 156 di file CSV (data ke-155): Tipe data tidak sesuai, kolom Jumlah diubah jadi teks '45 orang'.
+Baris 177 di file CSV (data ke-176): Tipe data tidak sesuai, kolom Jumlah diubah jadi teks 'seratus'.
+Baris 90 di file CSV (data ke-89): Tipe data tidak sesuai, kolom Jumlah diubah jadi teks 'seratus'.
+Baris 122 di file CSV (data ke-121): Tipe data tidak sesuai, kolom Jumlah diubah jadi teks 'dua puluh lima'.
+Baris 21 di file CSV (data ke-20): Tipe data tidak sesuai, kolom Jumlah diubah jadi teks 'dua puluh lima'.
+Baris 79 di file CSV (data ke-78): Nilai tidak valid, kolom Jumlah diubah jadi -12 (negatif).
+Baris 28 di file CSV (data ke-27): Nilai tidak valid, kolom Jumlah diubah jadi -3 (negatif).
+Baris 209 di file CSV (data ke-208): Nilai tidak valid, kolom Jumlah diubah jadi -12 (negatif).
+Baris 255 di file CSV (data ke-254): Nilai tidak valid, kolom Jumlah diubah jadi -3 (negatif).
+Baris 314 di file CSV (data ke-313): Data duplikat, baris ini digandakan di akhir file.
+Baris 135 di file CSV (data ke-134): Data duplikat, baris ini digandakan di akhir file.
+Baris 210 di file CSV (data ke-209): Data duplikat, baris ini digandakan di akhir file.
+Baris 306 di file CSV (data ke-305): Data duplikat, baris ini digandakan di akhir file.
+Baris 333 di file CSV (data ke-332): Data duplikat, baris ini digandakan di akhir file.
+Baris 211 di file CSV (data ke-210): Data duplikat, baris ini digandakan di akhir file.
