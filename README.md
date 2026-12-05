@@ -64,6 +64,9 @@ Port bisa diubah dengan variabel lingkungan `PORT`:
 PORT=8080 cargo run
 ```
 
+Tambah `?contoh=dummy` atau `?contoh=asli` di alamat untuk langsung
+memuat data contoh saat halaman dibuka.
+
 ## Tes
 
 ```sh

@@ -401,6 +401,15 @@ $("btn-asli").addEventListener("click", async () => {
 });
 $("btn-bersih").addEventListener("click", jalankanBersih);
 $("btn-dummy-buat").addEventListener("click", buatDummy);
+
+// Muat data contoh otomatis lewat ?contoh=dummy atau ?contoh=asli,
+// sama seperti aplikasi Streamlit sebelumnya.
+const contohParam = new URLSearchParams(location.search).get("contoh");
+if (contohParam === "dummy" || contohParam === "asli") {
+  fetch("/api/contoh/" + contohParam)
+    .then((r) => r.text())
+    .then((teks) => muatDariTeks(teks, contohParam === "dummy" ? "data_dummy_kelompok1.csv" : "data_asli_kelompok1.csv"));
+}
 </script>
 </body>
 </html>
