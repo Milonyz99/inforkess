@@ -118,6 +118,47 @@ curl http://<IP-Tailscale-VPS-1>:8502/health
 Aplikasi dibuka dari perangkat yang sudah masuk Tailscale:
 `http://<IP-Tailscale-VPS-1>:8502/`
 
+## Akses publik (tanpa Tailscale, untuk demo di kelas)
+
+Aplikasi ini juga dibuka ke internet publik lewat Cloudflare Quick
+Tunnel (cloudflared, sudah terpasang di VPS 1). Tidak ada port firewall
+yang dibuka; VPS 1 berada di balik NAT sehingga akses langsung ke port
+8502 dari internet publik tidak bisa.
+
+Tunnel dijalankan sebagai user systemd service
+`inforkesrust-tunnel` di VPS 1 (user agentuser, `Restart=always`,
+otomatis jalan lagi saat reboot), isinya:
+
+```ini
+[Service]
+ExecStart=/home/agentuser/.local/bin/cloudflared tunnel --url http://127.0.0.1:8502
+StandardOutput=append:/home/agentuser/inforkesrust-tunnel.log
+StandardError=append:/home/agentuser/inforkesrust-tunnel.log
+```
+
+URL publiknya acak (`https://<nama-acak>.trycloudflare.com`) dan
+**berubah setiap kali service tunnel di-restart**. Jangan jadikan URL
+itu sebagai alamat permanen di dokumen atau slide. Ambil URL yang
+sedang aktif dari log tunnel di VPS 1:
+
+```sh
+# di VPS 1 (user agentuser):
+grep -o 'https://[a-z0-9-]*\.trycloudflare\.com' ~/inforkesrust-tunnel.log | sort -u
+systemctl --user status inforkesrust-tunnel --no-pager
+```
+
+Cek service dan ambil ulang URL sebelum demo di kelas. Kalau service
+tunnel mati, nyalakan lagi dengan
+`systemctl --user enable --now inforkesrust-tunnel`, lalu ambil URL
+barunya dari log seperti di atas.
+
+Akses Tailscale tetap jalan berdampingan dengan tunnel publik ini
+(port dan service aplikasi tidak berubah).
+
+Untuk URL publik yang tetap (tidak berubah saat restart), perlu Named
+Tunnel Cloudflare + domain sendiri — itu butuh akun Cloudflare dan
+domain, dan belum disiapkan di sini.
+
 ## Endpoint API
 
 - `GET /` — halaman aplikasi
