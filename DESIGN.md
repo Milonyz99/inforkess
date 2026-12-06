@@ -43,6 +43,13 @@ hiasan.
 - Versi aplikasi tampil di banner (diambil dari /health).
 - Upload menerima CSV dan Excel (.xlsx, sheet pertama, header dipetakan
   tanpa memperhatikan huruf besar/kecil).
+- Pemetaan kolom (CSV): file CSV yang nama headernya bukan keempat kolom
+  standar tidak langsung ditolak — panel Pemetaan Kolom muncul, tiap kolom
+  sumber dipetakan ke satu kolom standar (atau Abaikan). Tebakan awal dari
+  nama yang sama persis, lalu alias umum (Wilayah -> Provinsi, Faskes ->
+  Jenis Fasilitas Kesehatan, Jml -> Jumlah). Setiap kolom standar dipakai
+  paling banyak satu kali; keempatnya wajib terpetakan sebelum diperiksa.
+  XLSX belum dipetakan (headernya dibaca server).
 
 ## Performa (v0.3.0)
 - Server mengirim gzip (tower-http CompressionLayer): halaman utama 31.978
