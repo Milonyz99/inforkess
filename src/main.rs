@@ -1,13 +1,13 @@
 use axum::{
+    Json, Router,
     extract::{Multipart, Query},
-    http::{header, StatusCode},
+    http::{StatusCode, header},
     response::{Html, IntoResponse, Response},
     routing::{get, post},
-    Json, Router,
 };
 use inforkesrust::{
-    dummy::{buat_dummy, PermintaanDummy},
-    logic::{baca_csv, bersihkan_data, periksa_data, tulis_csv, Baris, Laporan, StrategiMissing},
+    dummy::{PermintaanDummy, buat_dummy},
+    logic::{Baris, Laporan, StrategiMissing, baca_csv, bersihkan_data, periksa_data, tulis_csv},
 };
 use serde::{Deserialize, Serialize};
 use std::{collections::HashMap, net::SocketAddr};
@@ -84,7 +84,7 @@ async fn kesehatan() -> Json<serde_json::Value> {
     Json(serde_json::json!({
         "status": "ok",
         "service": "inforkesrust",
-        "versi": "0.1.0",
+        "versi": env!("CARGO_PKG_VERSION"),
     }))
 }
 

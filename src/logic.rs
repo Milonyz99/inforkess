@@ -551,10 +551,10 @@ pub fn bersihkan_data(baris: &[Baris], strategi: StrategiMissing) -> (Vec<Baris>
                     }
                 }
                 for kolom in KOLOM {
-                    if !kolom_num.contains(&kolom) {
-                        if let Some(m) = modus(&data, kolom) {
-                            modes.insert(kolom.to_string(), m);
-                        }
+                    if !kolom_num.contains(&kolom)
+                        && let Some(m) = modus(&data, kolom)
+                    {
+                        modes.insert(kolom.to_string(), m);
                     }
                 }
                 for b in data.iter_mut() {
