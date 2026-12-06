@@ -364,9 +364,8 @@ pub fn periksa_data(baris: &[Baris]) -> Laporan {
 
     // Kolom numerik dihitung sekali per kolom dari hitungan pass utama,
     // tanpa pass tambahan atas baris.
-    let numerik = |c: usize| -> bool {
-        terisi[c] > 0 && bisa_parse[c] as f64 / terisi[c] as f64 >= 0.8
-    };
+    let numerik =
+        |c: usize| -> bool { terisi[c] > 0 && bisa_parse[c] as f64 / terisi[c] as f64 >= 0.8 };
 
     // Grup format: hanya kolom non-numerik, hanya kunci dengan lebih dari
     // satu bentuk mentah berbeda. String milik sendiri (kunci dan bentuk)
