@@ -3,698 +3,637 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
 <title>Aplikasi Pengolahan Data Kesehatan — Kelompok 1</title>
 <style>
-  :root {
-    --navy: #1F3864;
-    --teal: #0F766E;
-    --teal-dark: #0D5C56;
-    --teal-bg: #F0FDFA;
-    --bg: #FFFFFF;
-    --panel: #F1F5F9;
-    --border: #E2E8F0;
-    --text: #0F172A;
-    --muted: #475569;
-    --red: #B91C1C;
-    --red-bg: #FEF2F2;
-    --red-border: #FECACA;
-    --radius: 10px;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-size: 15px;
-    line-height: 1.5;
-  }
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 20px 16px 48px; }
-  .banner {
-    background: var(--navy);
-    border-radius: var(--radius);
-    padding: 20px 24px;
-    margin-bottom: 20px;
-  }
-  .banner h1 { color: #FFFFFF; font-size: 24px; line-height: 1.3; margin: 0; font-weight: 700; }
-  .banner p { color: #CBD5E1; font-size: 14px; margin: 6px 0 0; }
-  .versi {
-    display: none; margin-top: 10px; font-size: 12px; color: #CBD5E1;
-    border: 1px solid #475569; border-radius: var(--radius); padding: 2px 8px;
-  }
-  .langkah {
-    display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 0 0 8px;
-  }
-  .langkah li {
-    flex: 1; min-width: 170px; display: flex; align-items: center; gap: 8px;
-    padding: 10px 12px; background: var(--panel); border: 1px solid var(--border);
-    color: var(--muted); font-weight: 600;
-  }
-  .langkah li:first-child { border-radius: var(--radius) 0 0 var(--radius); }
-  .langkah li:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
-  .langkah li + li { border-left: none; }
-  .langkah .nomor {
-    width: 24px; height: 24px; flex: none; border-radius: 50%;
-    background: #FFFFFF; border: 1px solid var(--border);
-    display: inline-flex; align-items: center; justify-content: center; font-size: 13px;
-  }
-  .langkah li.aktif { color: var(--teal); border-color: var(--teal); background: var(--teal-bg); }
-  .langkah li.aktif .nomor { background: var(--teal); color: #FFFFFF; border-color: var(--teal); }
-  .langkah li.selesai { color: var(--teal); }
-  .langkah li.selesai .nomor { background: var(--teal); color: #FFFFFF; border-color: var(--teal); }
-  .tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
-  .tabs button {
-    background: none; border: none; border-bottom: 2px solid transparent;
-    color: var(--muted); font-size: 15px; font-weight: 600;
-    padding: 10px 14px; cursor: pointer; border-radius: var(--radius) var(--radius) 0 0;
-  }
-  .tabs button[aria-selected="true"] { color: var(--teal); border-bottom-color: var(--teal); }
-  .tabs button:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
-  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }
-  .panel h2 { font-size: 17px; margin: 0 0 8px; }
-  .panel p { margin: 4px 0; color: var(--muted); }
-  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  button.btn, .btn {
-    background: var(--teal); color: #FFFFFF; border: none; border-radius: var(--radius);
-    padding: 10px 16px; font-size: 15px; font-weight: 600; cursor: pointer; min-height: 44px;
-    text-decoration: none; display: inline-block;
-  }
-  button.btn:hover, .btn:hover { background: var(--teal-dark); }
-  button.btn:disabled { opacity: .55; cursor: not-allowed; }
-  button.btn:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
-  .btn-outline { background: #FFFFFF; color: var(--teal); border: 1px solid var(--teal); }
-  .btn-outline:hover { background: var(--teal-bg); color: var(--teal-dark); }
-  label { font-weight: 600; display: block; margin-bottom: 4px; }
-  input[type="file"], input[type="number"], input[type="search"], select {
-    font: inherit; padding: 9px 10px; border: 1px solid var(--border);
-    border-radius: var(--radius); background: #FFFFFF; color: var(--text); width: 100%;
-  }
-  .field { min-width: 130px; flex: 1; }
-  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 12px 0; }
-  .metric { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; }
-  .metric .label { color: var(--muted); font-size: 13px; }
-  .metric .value { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .metric .value.ok { color: var(--teal); }
-  .metric .value.bad { color: var(--red); }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-  th { background: var(--panel); font-weight: 700; }
-  tr.baris-galat td { background: var(--red-bg); }
-  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: #FFFFFF; }
-  .lencana { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: var(--radius); border: 1px solid; white-space: nowrap; }
-  .lencana.ok { color: var(--teal); border-color: var(--teal); background: var(--teal-bg); }
-  .lencana.bad { color: #991B1B; border-color: var(--red-border); background: var(--red-bg); }
-  .bar-valid { display: flex; height: 10px; border-radius: var(--radius); overflow: hidden; background: var(--red-border); margin: 12px 0 4px; }
-  .bar-valid span { background: var(--teal); display: block; }
-  .jenis-galat { display: grid; grid-template-columns: 170px 1fr 56px; gap: 10px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--border); }
-  .jenis-galat:last-child { border-bottom: none; }
-  .jenis-galat strong { text-align: right; font-variant-numeric: tabular-nums; }
-  .bar-mini { height: 8px; background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-  .bar-mini span { display: block; height: 100%; background: var(--red); }
-  .bar-mini.teal span { background: var(--teal); }
-  .pager { display: flex; gap: 10px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
-  .pager .note { flex: 1; }
-  .note { color: var(--muted); font-size: 13px; }
-  .empty, .error, .success, .loading {
-    border-radius: var(--radius); padding: 14px 16px; margin: 12px 0;
-  }
-  .empty { background: var(--panel); border: 1px solid var(--border); color: var(--muted); }
-  .error { background: var(--red-bg); border: 1px solid var(--red-border); color: #991B1B; }
-  .success { background: var(--teal-bg); border: 1px solid #99F6E4; color: #134E4A; }
-  .loading { background: var(--panel); border: 1px solid var(--border); color: var(--muted); }
-  .hidden { display: none; }
-  .log { list-style: none; padding: 0; margin: 8px 0; }
-  .log li { padding: 6px 0 6px 28px; position: relative; border-bottom: 1px solid var(--border); }
-  .log li svg { position: absolute; left: 0; top: 8px; }
-  .icon { vertical-align: -3px; margin-right: 6px; }
-  ol.cara { padding-left: 20px; color: var(--muted); }
-  ol.cara li { margin-bottom: 4px; }
-  @media (max-width: 768px) {
-    .banner h1 { font-size: 20px; }
-    .wrap { padding: 12px 12px 32px; }
-    .jenis-galat { grid-template-columns: 120px 1fr 44px; }
-  }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; line-height: 1.5; color: #1f2937; background: #f3f4f6; }
+a { color: inherit; }
+.layout { display: flex; min-height: 100vh; }
+.sidebar { width: 220px; flex: none; background: #111827; color: #d1d5db; padding: 16px 0; display: flex; flex-direction: column; }
+.sidebar .brand { padding: 0 16px 16px; font-weight: 700; color: #fff; font-size: 16px; }
+.sidebar nav { display: flex; flex-direction: column; gap: 2px; padding: 0 8px; }
+.sidebar nav button { text-align: left; background: none; border: none; color: #d1d5db; padding: 10px 12px; border-radius: 8px; font-size: 14px; cursor: pointer; }
+.sidebar nav button.active { background: #1f2937; color: #fff; }
+.sidebar nav button:hover { background: #1f2937; color: #fff; }
+.sidebar .last-run { margin: auto 12px 0; border: 1px solid #374151; border-radius: 10px; padding: 12px; font-size: 13px; color: #9ca3af; }
+.sidebar .last-run strong { color: #fff; display: block; margin-bottom: 4px; }
+.main { flex: 1; padding: 20px; min-width: 0; }
+.main h1 { font-size: 20px; margin: 0 0 4px; }
+.main .subtitle { color: #6b7280; margin: 0 0 16px; }
+.grid { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 16px; align-items: start; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+.card h2 { font-size: 15px; margin: 0 0 4px; }
+.card h3 { font-size: 14px; margin: 0 0 8px; }
+.card p { margin: 4px 0; color: #6b7280; }
+.drop { border: 1.5px dashed #d1d5db; border-radius: 10px; padding: 28px 12px; text-align: center; color: #6b7280; margin: 12px 0; }
+.drop.over { border-color: #ea580c; background: #fff7ed; }
+.btn { background: #ea580c; color: #fff; border: none; border-radius: 8px; padding: 9px 14px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.btn:hover { background: #c2410c; }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn-outline { background: #fff; color: #374151; border: 1px solid #d1d5db; }
+.btn-outline:hover { background: #f9fafb; }
+.btn-small { padding: 6px 10px; font-size: 13px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.file-info { display: flex; justify-content: space-between; align-items: center; border: 1px solid #e5e7eb; border-radius: 8px; padding: 8px 10px; margin: 8px 0; }
+.file-info .ok { color: #15803d; font-weight: 700; }
+table.map { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.map th, table.map td { text-align: left; padding: 8px 4px; border-bottom: 1px solid #f3f4f6; }
+select, input[type="text"], input[type="number"] { width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; background: #fff; }
+.toggle-row { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+.summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.summary .box { border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; }
+.summary .big { font-size: 24px; font-weight: 700; }
+.summary .green { color: #15803d; }
+.summary .red { color: #b91c1c; }
+.charts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 12px; }
+.chart-box { border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; }
+.bars { display: flex; align-items: flex-end; gap: 24px; height: 140px; padding-top: 8px; }
+.bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+.bar { width: 48px; border-radius: 6px 6px 0 0; min-height: 4px; }
+.bar.valid { background: #22c55e; }
+.bar.error { background: #ef4444; }
+.pie { width: 120px; height: 120px; border-radius: 50%; margin: 8px auto; }
+.legend { font-size: 13px; }
+.legend div { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin: 12px 0; }
+.toolbar input[type="text"] { max-width: 220px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.data-table th, .data-table td { text-align: left; padding: 8px; border-bottom: 1px solid #f3f4f6; vertical-align: top; }
+.data-table tr.valid-row { background: #f0fdf4; }
+.data-table tr.error-row { background: #fef2f2; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.badge.valid { background: #dcfce7; color: #15803d; }
+.badge.error { background: #fee2e2; color: #b91c1c; }
+.pagination { display: flex; gap: 6px; align-items: center; justify-content: flex-end; margin-top: 12px; }
+.pagination button { min-width: 32px; padding: 6px 8px; border: 1px solid #d1d5db; background: #fff; border-radius: 8px; cursor: pointer; }
+.pagination button.active { background: #ea580c; color: #fff; border-color: #ea580c; }
+.log { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px; max-height: 180px; overflow: auto; font-size: 13px; white-space: pre-wrap; }
+.notice { border: 1px solid #fde68a; background: #fffbeb; border-radius: 8px; padding: 10px 12px; margin: 8px 0; }
+.error-text { color: #b91c1c; }
+.dummy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.dummy-grid label { font-size: 13px; color: #374151; }
+@media (max-width: 900px) {
+  .layout { flex-direction: column; }
+  .sidebar { width: 100%; }
+  .grid { grid-template-columns: 1fr; }
+  .charts { grid-template-columns: 1fr; }
+  .summary { grid-template-columns: 1fr; }
+}
+
+.banner { background: #1f3864; color: #fff; border-radius: 12px; padding: 16px 20px; margin-bottom: 16px; }
+.banner h1 { color: #fff; margin: 0; }
+.banner p { color: #cbd5e1; margin: 4px 0 0; }
+.banner .versi { display: none; margin-top: 8px; font-size: 12px; color: #cbd5e1; border: 1px solid #475569; border-radius: 8px; padding: 2px 8px; }
+.steps { display: flex; flex-wrap: wrap; gap: 0; list-style: none; padding: 0; margin: 0 0 16px; }
+.steps li { flex: 1; min-width: 170px; padding: 10px 12px; background: #fff; border: 1px solid #e5e7eb; color: #6b7280; font-weight: 600; }
+.steps li:first-child { border-radius: 10px 0 0 10px; }
+.steps li:last-child { border-radius: 0 10px 10px 0; }
+.steps li.active { color: #0f766e; border-color: #0f766e; background: #f0fdfa; }
+.steps li.done { color: #0f766e; }
+.detail h3 { margin: 16px 0 4px; }
+.detail ul { margin: 4px 0; padding-left: 20px; }
+.detail .ok-text { color: #15803d; }
+.mini-bar { display: grid; grid-template-columns: 170px 1fr 56px; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid #f3f4f6; }
+.mini-bar .track { height: 8px; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden; }
+.mini-bar .track span { display: block; height: 100%; background: #dc2626; }
+.mini-bar .track.teal span { background: #0f766e; }
+.mini-bar strong { text-align: right; }
+.log-list { list-style: none; padding: 0; margin: 8px 0; }
+.log-list li { padding: 6px 0; border-bottom: 1px solid #f3f4f6; }
 </style>
 </head>
 <body>
-<main class="wrap">
-  <div class="banner">
-    <h1>Aplikasi Pengolahan Data Kesehatan</h1>
-    <p>Informatika Kesehatan &middot; Kelompok 1 &middot; Data SDM Kesehatan SATUSEHAT &middot; Minggu 13</p>
-    <p>Anggota: Musa Abdul Jabbar, Muhammad Lintar, Rio Derry, Nabil, Faiz, Zakia</p>
-    <span class="versi" id="versi"></span>
-  </div>
-
-  <ol class="langkah" id="langkah" aria-label="Alur pengolahan data">
-    <li data-langkah="1" class="aktif"><span class="nomor">1</span><span class="nama">Muat Data</span></li>
-    <li data-langkah="2"><span class="nomor">2</span><span class="nama">Periksa Data</span></li>
-    <li data-langkah="3"><span class="nomor">3</span><span class="nama">Bersihkan dan Unduh</span></li>
-  </ol>
-  <p class="note" style="margin: 0 0 16px;">Tab Buat Data Dummy adalah alat terpisah untuk membuat data contoh, bukan bagian dari alur di atas.</p>
-
-  <div class="tabs" role="tablist" aria-label="Bagian aplikasi">
-    <button role="tab" aria-selected="true" data-tab="tab-data">1. Data Masuk</button>
-    <button role="tab" aria-selected="false" data-tab="tab-periksa">2. Pemeriksaan Data</button>
-    <button role="tab" aria-selected="false" data-tab="tab-bersih">3. Pembersihan Data</button>
-    <button role="tab" aria-selected="false" data-tab="tab-dummy">4. Buat Data Dummy</button>
-  </div>
-
-  <div id="pesan" aria-live="polite"></div>
-
-  <section id="tab-data" role="tabpanel">
-    <div class="panel">
-      <h2>Sumber data</h2>
-      <p>Unggah dataset CSV atau Excel (.xlsx) dengan kolom Provinsi, Jenis Fasilitas Kesehatan, Jenis SDM, dan Jumlah. Atau muat salah satu data contoh Kelompok 1.</p>
-      <div class="row">
-        <div class="field">
-          <label for="file">Upload dataset (CSV atau Excel .xlsx)</label>
-          <input type="file" id="file" accept=".csv,.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">InforkesRust</div>
+    <nav>
+      <button type="button" class="active" data-nav="Dashboard">Dashboard</button>
+      <button type="button" data-nav="Data Sources">Data Sources</button>
+      <button type="button" data-nav="Uploads">Uploads</button>
+      <button type="button" data-nav="Transformations">Transformations</button>
+      <button type="button" data-nav="Reports">Reports</button>
+      <button type="button" data-nav="Schedules">Schedules</button>
+      <button type="button" data-nav="Activity Log">Activity Log</button>
+      <button type="button" data-nav="Settings">Settings</button>
+    </nav>
+    <div class="last-run"><strong>Last run</strong><span id="lastRun">Belum ada proses yang dijalankan.</span><div id="lastRunStatus"></div></div>
+  </aside>
+  <main class="main">
+    <div class="banner">
+      <h1>Aplikasi Pengolahan Data Kesehatan</h1>
+      <p>Informatika Kesehatan &middot; Kelompok 1 &middot; Data SDM Kesehatan SATUSEHAT &middot; Minggu 13</p>
+      <p>Anggota: Musa Abdul Jabbar, Muhammad Lintar, Rio Derry, Nabil, Faiz, Zakia</p>
+      <span class="versi" id="versi"></span>
+    </div>
+    <ol class="steps" id="langkah">
+      <li class="active">1. Muat Data</li>
+      <li>2. Periksa Data</li>
+      <li>3. Bersihkan dan Unduh</li>
+    </ol>
+    <p class="subtitle">Tab Buat Data Dummy adalah alat terpisah untuk membuat data contoh, bukan bagian dari alur di atas.</p>
+    <h1>Preview &amp; Validation</h1>
+    <p class="subtitle">Pratinjau langsung dari data kesehatan yang sudah dibersihkan dan distandardisasi.</p>
+    <div class="grid">
+      <section>
+        <div class="card">
+          <h2>1. Upload File</h2>
+          <div class="drop" id="dropZone">Seret dan letakkan file di sini<br>atau<br><br><button type="button" class="btn" id="browseBtn">Browse Files</button></div>
+          <input type="file" id="fileInput" accept=".csv,.xlsx" hidden>
+          <div class="file-info" id="fileInfo" hidden><span id="fileName"></span><span class="ok" id="fileOk"></span></div>
+          <div class="row">
+            <button type="button" class="btn btn-outline btn-small" id="loadDummyBtn">Muat contoh dummy</button>
+            <button type="button" class="btn btn-outline btn-small" id="loadAsliBtn">Muat contoh asli</button>
+          </div>
+          <p id="uploadError" class="error-text" hidden></p>
         </div>
-      </div>
-      <div class="row" style="margin-top:12px">
-        <button class="btn" id="btn-dummy">Muat data dummy (ada kesalahan)</button>
-        <button class="btn btn-outline" id="btn-asli">Muat data asli (bersih)</button>
-      </div>
+        <div class="card">
+          <h2>2. Map Columns</h2>
+          <table class="map">
+            <thead><tr><th>Source Column</th><th>Standard Column</th></tr></thead>
+            <tbody id="mapBody"></tbody>
+          </table>
+          <div class="toggle-row"><label><input type="checkbox" id="headerToggle" checked> First row is header</label><button type="button" class="btn btn-small" id="saveMappingBtn">Save Mapping</button></div>
+          <p id="mappingStatus"></p>
+          <p>Pemetaan hanya tersimpan di tampilan; backend tetap membaca 4 kolom kesehatan tetap (Provinsi, Jenis Fasilitas Kesehatan, Jenis SDM, Jumlah).</p>
+          <h3>Strategi pembersihan</h3>
+          <select id="strategiSelect">
+            <option value="hapus">Hapus baris (hapus)</option>
+            <option value="nol">Isi 0 (nol)</option>
+            <option value="median">Isi median / modus (median)</option>
+          </select>
+        </div>
+        <div class="card">
+          <h2>Buat Data Dummy</h2>
+          <p>Buat data dummy dari data asli, lengkap dengan kesalahan yang disengaja.</p>
+          <div class="dummy-grid">
+            <label>Missing <input type="number" id="dummyMissing" value="8" min="0"></label>
+            <label>Duplikat <input type="number" id="dummyDuplikat" value="6" min="0"></label>
+            <label>Format <input type="number" id="dummyFormat" value="8" min="0"></label>
+            <label>Tipe <input type="number" id="dummyTipe" value="5" min="0"></label>
+            <label>Tidak valid <input type="number" id="dummyInvalid" value="4" min="0"></label>
+            <label>Seed <input type="number" id="dummySeed" value="42" min="0"></label>
+          </div>
+          <div class="row" style="margin-top:10px;"><button type="button" class="btn btn-outline" id="buatDummyBtn">Buat Data Dummy</button></div>
+          <p id="dummyError" class="error-text" hidden></p>
+          <div id="dummyResult"></div>
+        </div>
+        <div class="card">
+          <h2>Cara pakai aplikasi ini</h2>
+          <ol>
+            <li>Muat data di atas (upload file CSV atau Excel, atau pakai data contoh).</li>
+            <li>Lihat ringkasan validasi dan tabel pratinjau.</li>
+            <li>Pilih strategi pembersihan, jalankan Run Transformation, lalu unduh dataset hasil pembersihan.</li>
+            <li>Buat Data Dummy dipakai untuk membuat data dummy dari data bersih, lengkap dengan dokumentasi kesalahannya.</li>
+          </ol>
+        </div>
+      </section>
+      <section>
+        <div class="card">
+          <div class="row" style="justify-content: space-between;">
+            <div><h2>Preview &amp; Validation</h2><p>Pratinjau langsung dari data yang sudah dibersihkan dan distandardisasi.</p></div>
+            <button type="button" class="btn" id="runBtn">Run Transformation</button>
+          </div>
+          <div class="summary">
+            <div class="box"><div class="big" id="totalRows">0</div><div>Total Rows</div></div>
+            <div class="box"><div class="big green" id="validRows">0</div><div>Valid Rows</div><div id="validPct"></div></div>
+            <div class="box"><div class="big red" id="errorRows">0</div><div>Errors</div><div id="errorPct"></div></div>
+          </div>
+          <div class="charts">
+            <div class="chart-box"><h3>Validation Summary</h3><p>Total kesalahan: <strong id="totalErrors">0</strong></p><p>Missing: <span id="missingCount">0</span><br>Duplikat: <span id="duplikatCount">0</span><br>Format: <span id="formatCount">0</span><br>Tipe: <span id="tipeCount">0</span><br>Tidak valid: <span id="invalidCount">0</span></p></div>
+            <div class="chart-box"><h3>Rows by Status</h3><div class="bars"><div class="bar-wrap"><span id="validBarCount">0</span><div class="bar valid" id="validBar" style="height:4px"></div><span>Valid</span></div><div class="bar-wrap"><span id="errorBarCount">0</span><div class="bar error" id="errorBar" style="height:4px"></div><span>Errors</span></div></div></div>
+            <div class="chart-box"><h3>Errors by Type</h3><div class="pie" id="pieChart"></div><div class="legend" id="pieLegend"></div></div>
+          </div>
+          <div id="transformResult" hidden>
+            <h3>Hasil Transformasi</h3>
+            <p>Sebelum: <strong id="beforeErrors">0</strong> kesalahan &nbsp; Sesudah: <strong id="afterErrors">0</strong> kesalahan</p>
+            <p>Nilai kosong: <span id="beforeMissing">0</span> ke <span id="afterMissing">0</span> &nbsp; Duplikat: <span id="beforeDuplikat">0</span> ke <span id="afterDuplikat">0</span> &nbsp; Baris: <span id="beforeRows">0</span> ke <span id="afterRows">0</span></p>
+            <h3>Perubahan yang dilakukan</h3>
+            <ul class="log-list" id="transformLog"></ul>
+            <div class="row" style="margin-top:10px;"><button type="button" class="btn" id="downloadCleanBtn">Download CSV Bersih</button><button type="button" class="btn btn-outline" id="showCleanBtn">Tampilkan Data Bersih</button></div>
+          </div>
+          <div class="toolbar">
+            <input type="text" id="searchInput" placeholder="Search...">
+            <div class="row"><label>Show <select id="perPageSelect" style="width:auto;"><option value="10">10</option><option value="25" selected>25</option><option value="50">50</option></select> rows</label><span id="rangeText"></span></div>
+          </div>
+          <div id="emptyState" class="notice">Belum ada data. Unggah file CSV atau XLSX, atau muat contoh dummy. Data contoh dummy dimuat otomatis saat halaman pertama kali dibuka jika backend tersedia.</div>
+          <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead><tr><th>Provinsi</th><th>Jenis Fasilitas Kesehatan</th><th>Jenis SDM</th><th>Jumlah</th><th>Status</th><th>Row Status</th></tr></thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+          </div>
+          <div class="pagination" id="pagination"></div>
+        </div>
+        <div class="card detail" id="detailCard">
+          <h2>Detail Pemeriksaan</h2>
+          <div id="detailBody"><p>Belum ada data. Unggah file atau muat contoh terlebih dahulu.</p></div>
+        </div>
+      </section>
     </div>
-    <div class="panel">
-      <h2>Cara pakai aplikasi ini</h2>
-      <ol class="cara">
-        <li>Muat data di atas (upload file CSV atau Excel, atau pakai data contoh).</li>
-        <li>Buka tab Pemeriksaan Data untuk melihat kualitas data.</li>
-        <li>Buka tab Pembersihan Data, pilih cara menangani nilai kosong, lalu jalankan pembersihan.</li>
-        <li>Unduh dataset hasil pembersihan.</li>
-        <li>Tab Buat Data Dummy dipakai untuk membuat data dummy dari data bersih, lengkap dengan dokumentasi kesalahannya.</li>
-      </ol>
-    </div>
-    <div id="data-tampil"></div>
-  </section>
-
-  <section id="tab-periksa" role="tabpanel" class="hidden">
-    <div id="periksa-tampil">
-      <div class="empty">Belum ada data. Upload file atau muat data contoh di tab Data Masuk.</div>
-    </div>
-  </section>
-
-  <section id="tab-bersih" role="tabpanel" class="hidden">
-    <div id="bersih-awal">
-      <div class="empty">Belum ada data. Upload file atau muat data contoh di tab Data Masuk.</div>
-    </div>
-    <div class="panel hidden" id="bersih-panel">
-      <h2>Pembersihan data</h2>
-      <div class="field" style="max-width:420px">
-        <label for="strategi">Cara menangani nilai kosong</label>
-        <select id="strategi">
-          <option value="hapus">Hapus baris yang ada nilai kosong</option>
-          <option value="nol">Isi dengan 0</option>
-          <option value="median">Isi dengan median / nilai paling sering muncul</option>
-        </select>
-      </div>
-      <div class="row" style="margin-top:12px">
-        <button class="btn" id="btn-bersih">Jalankan Pembersihan</button>
-      </div>
-    </div>
-    <div id="bersih-hasil"></div>
-  </section>
-
-  <section id="tab-dummy" role="tabpanel" class="hidden">
-    <div class="panel">
-      <h2>Buat data dummy</h2>
-      <p>Buat data dummy dari data asli Kelompok 1 (342 baris bersih). Kesalahan disebar di baris yang berbeda dan didokumentasikan. Jumlah tiap jenis kesalahan bisa diubah.</p>
-      <div class="row">
-        <div class="field"><label for="d-missing">Missing value</label><input type="number" id="d-missing" min="0" max="50" value="8"></div>
-        <div class="field"><label for="d-dup">Duplikat</label><input type="number" id="d-dup" min="0" max="50" value="6"></div>
-        <div class="field"><label for="d-format">Format tidak konsisten</label><input type="number" id="d-format" min="0" max="50" value="8"></div>
-        <div class="field"><label for="d-tipe">Tipe tidak sesuai</label><input type="number" id="d-tipe" min="0" max="50" value="5"></div>
-        <div class="field"><label for="d-invalid">Nilai tidak valid</label><input type="number" id="d-invalid" min="0" max="50" value="4"></div>
-      </div>
-      <div class="row" style="margin-top:12px">
-        <button class="btn" id="btn-dummy-buat">Buat Data Dummy</button>
-      </div>
-    </div>
-    <div id="dummy-hasil"></div>
-  </section>
-</main>
-
+  </main>
+</div>
 <script>
-const $ = (id) => document.getElementById(id);
-const PER_HALAMAN = 50;
-const state = {
-  csv: null, file: null, isXlsx: false, nama: "",
-  laporan: null, baris: [], bersih: null,
-  filterData: "", filterBersih: "", halData: 1, halBersih: 1,
+var state = {
+  rows: [],
+  laporan: null,
+  fileName: "",
+  fileText: "",
+  fileObject: null,
+  uploadKind: "",
+  strategi: "hapus",
+  mapping: { "Provinsi": "Provinsi", "Jenis Fasilitas Kesehatan": "Jenis Fasilitas Kesehatan", "Jenis SDM": "Jenis SDM", "Jumlah": "Jumlah" },
+  page: 1,
+  perPage: 25,
+  search: "",
+  cleaned: null,
+  cleanLaporan: null,
+  cleanCsv: "",
+  showingClean: false
 };
+var SOURCE_COLUMNS = ["Provinsi", "Jenis Fasilitas Kesehatan", "Jenis SDM", "Jumlah"];
+var STANDARD_COLUMNS = ["Provinsi", "Jenis Fasilitas Kesehatan", "Jenis SDM", "Jumlah"];
 
-const ikonCentang = '<svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#0F766E" stroke-width="1.5"/><path d="M5 8.2l2 2 4-4.4" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round"/></svg>';
-
-function tampilPesan(html, jenis) {
-  $("pesan").innerHTML = html ? `<div class="${jenis}">${html}</div>` : "";
-}
-function esc(s) {
-  return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-}
-function kartuMetrik(label, nilai, kelas) {
-  return `<div class="metric"><div class="label">${label}</div><div class="value ${kelas || ""}">${nilai}</div></div>`;
-}
-function setSedang(el, sedang) {
-  if (el) el.disabled = sedang;
-}
-
-/** Indeks baris yang bermasalah: duplikat, tipe, tidak valid, atau ada sel kosong. */
-function barisBermasalah() {
-  const l = state.laporan;
-  if (!l) return new Set();
-  const buruk = new Set(l.duplikat_baris);
-  l.tipe_per_kolom.forEach(([, idx]) => idx.forEach((i) => buruk.add(i)));
-  l.invalid_per_kolom.forEach(([, idx]) => idx.forEach((i) => buruk.add(i)));
-  state.baris.forEach((b, i) => {
-    if ([b.provinsi, b.fasilitas, b.sdm, b.jumlah].some((v) => !String(v ?? "").trim())) buruk.add(i);
-  });
-  return buruk;
-}
-
-function perbaruiLangkah() {
-  const items = document.querySelectorAll("#langkah li");
-  items.forEach((li) => li.classList.remove("aktif", "selesai"));
-  if (!state.laporan) {
-    items[0].classList.add("aktif");
-  } else if (!state.bersih) {
-    items[0].classList.add("selesai");
-    items[1].classList.add("aktif");
-  } else {
-    items[0].classList.add("selesai");
-    items[1].classList.add("selesai");
-    items[2].classList.add("selesai");
+function el(id) { return document.getElementById(id); }
+function showError(id, msg) { var n = el(id); if (!n) return; n.textContent = msg; n.hidden = !msg; }
+function isMissing(v) { return !v || String(v).trim() === ""; }
+function rowErrorKinds(row, idx) {
+  var kinds = [];
+  var lap = state.laporan;
+  if (isMissing(row.provinsi) || isMissing(row.fasilitas) || isMissing(row.sdm) || isMissing(row.jumlah)) kinds.push("Missing");
+  if (lap && lap.duplikat_baris && lap.duplikat_baris.indexOf(idx) !== -1) kinds.push("Duplicate");
+  if (lap && lap.tipe_per_kolom) {
+    lap.tipe_per_kolom.forEach(function(pair) { if (pair[1].indexOf(idx) !== -1) kinds.push("Tipe"); });
   }
+  if (lap && lap.invalid_per_kolom) {
+    lap.invalid_per_kolom.forEach(function(pair) { if (pair[1].indexOf(idx) !== -1) kinds.push("Invalid"); });
+  }
+  return kinds;
 }
-
-function saringDenganIndeks(baris, kata) {
-  const q = kata.trim().toLowerCase();
-  const semua = baris.map((b, i) => ({ b, i }));
-  if (!q) return semua;
-  return semua.filter(({ b }) => [b.provinsi, b.fasilitas, b.sdm, b.jumlah].join(" ").toLowerCase().includes(q));
+function errorRowIndexes() {
+  var set = {};
+  var lap = state.laporan;
+  if (!lap) return set;
+  (lap.duplikat_baris || []).forEach(function(i) { set[i] = true; });
+  (lap.tipe_per_kolom || []).forEach(function(pair) { pair[1].forEach(function(i) { set[i] = true; }); });
+  (lap.invalid_per_kolom || []).forEach(function(pair) { pair[1].forEach(function(i) { set[i] = true; }); });
+  state.rows.forEach(function(row, i) {
+    if (isMissing(row.provinsi) || isMissing(row.fasilitas) || isMissing(row.sdm) || isMissing(row.jumlah)) set[i] = true;
+  });
+  return set;
 }
-
-function tabelBaris(baris, opsi) {
-  const maks = opsi.maks || 50;
-  const tampil = baris.slice(0, maks);
-  let html = '<div class="table-wrap"><table><thead><tr><th>No</th><th>Provinsi</th><th>Jenis Fasilitas Kesehatan</th><th>Jenis SDM</th><th>Jumlah</th>';
-  if (opsi.status) html += "<th>Status</th>";
-  html += "</tr></thead><tbody>";
-  const buruk = opsi.buruk || null;
-  tampil.forEach((b, i) => {
-    const noAsli = opsi.nomorAwal ? opsi.nomorAwal + i : i + 1;
-    const idxAsli = opsi.indeks ? opsi.indeks[i] : i;
-    const galat = buruk ? buruk.has(idxAsli) : false;
-    html += `<tr${galat ? ' class="baris-galat"' : ""}><td>${noAsli}</td><td>${esc(b.provinsi)}</td><td>${esc(b.fasilitas)}</td><td>${esc(b.sdm)}</td><td>${esc(b.jumlah)}</td>`;
-    if (opsi.status) html += `<td>${galat ? '<span class="lencana bad">Bermasalah</span>' : '<span class="lencana ok">Valid</span>'}</td>`;
-    html += "</tr>";
+function renderMap() {
+  var body = el("mapBody");
+  body.innerHTML = "";
+  SOURCE_COLUMNS.forEach(function(src) {
+    var tr = document.createElement("tr");
+    var td1 = document.createElement("td"); td1.textContent = src;
+    var td2 = document.createElement("td");
+    var sel = document.createElement("select");
+    STANDARD_COLUMNS.forEach(function(opt) {
+      var o = document.createElement("option"); o.value = opt; o.textContent = opt;
+      if (state.mapping[src] === opt) o.selected = true;
+      sel.appendChild(o);
+    });
+    sel.addEventListener("change", function() { state.mapping[src] = sel.value; });
+    td2.appendChild(sel);
+    tr.appendChild(td1); tr.appendChild(td2); body.appendChild(tr);
+  });
+}
+function renderSummary() {
+  var total = state.rows.length;
+  var errSet = errorRowIndexes();
+  var errCount = Object.keys(errSet).length;
+  var valid = total - errCount;
+  var lap = state.laporan;
+  el("totalRows").textContent = total.toLocaleString("id-ID");
+  el("validRows").textContent = valid.toLocaleString("id-ID");
+  el("errorRows").textContent = errCount.toLocaleString("id-ID");
+  el("validPct").textContent = total ? ((valid / total) * 100).toFixed(1) + "%" : "";
+  el("errorPct").textContent = total ? ((errCount / total) * 100).toFixed(1) + "%" : "";
+  el("totalErrors").textContent = lap ? lap.total_kesalahan : 0;
+  el("missingCount").textContent = lap ? lap.missing_total : 0;
+  el("duplikatCount").textContent = lap ? lap.duplikat : 0;
+  el("formatCount").textContent = lap ? lap.format_total : 0;
+  el("tipeCount").textContent = lap ? lap.tipe_total : 0;
+  el("invalidCount").textContent = lap ? lap.invalid_total : 0;
+  el("validBarCount").textContent = valid.toLocaleString("id-ID");
+  el("errorBarCount").textContent = errCount.toLocaleString("id-ID");
+  el("validBar").style.height = total ? Math.max(4, Math.round((valid / total) * 120)) + "px" : "4px";
+  el("errorBar").style.height = total ? Math.max(4, Math.round((errCount / total) * 120)) + "px" : "4px";
+  var parts = [
+    { label: "Missing Value", value: lap ? lap.missing_total : 0, color: "#ef4444" },
+    { label: "Invalid Format", value: lap ? lap.format_total : 0, color: "#f97316" },
+    { label: "Duplicate", value: lap ? lap.duplikat : 0, color: "#facc15" },
+    { label: "Tipe Tidak Sesuai", value: lap ? lap.tipe_total : 0, color: "#8b5cf6" },
+    { label: "Nilai Tidak Valid", value: lap ? lap.invalid_total : 0, color: "#d1d5db" }
+  ];
+  var sum = parts.reduce(function(a, p) { return a + p.value; }, 0);
+  var pie = el("pieChart");
+  if (!sum) { pie.style.background = "#e5e7eb"; }
+  else {
+    var acc = 0; var stops = [];
+    parts.forEach(function(p) {
+      var start = (acc / sum) * 360; acc += p.value; var end = (acc / sum) * 360;
+      stops.push(p.color + " " + start + "deg " + end + "deg");
+    });
+    pie.style.background = "conic-gradient(" + stops.join(", ") + ")";
+  }
+  var legend = el("pieLegend");
+  legend.innerHTML = "";
+  parts.forEach(function(p) {
+    var div = document.createElement("div");
+    var left = document.createElement("span");
+    left.innerHTML = '<span class="dot" style="background:' + p.color + '"></span>' + p.label;
+    var right = document.createElement("span");
+    right.textContent = p.value + (sum ? " (" + ((p.value / sum) * 100).toFixed(1) + "%)" : "");
+    div.appendChild(left); div.appendChild(right); legend.appendChild(div);
+  });
+}
+function filteredRows() {
+  var q = state.search.trim().toLowerCase();
+  if (!q) return state.rows.map(function(r, i) { return { row: r, idx: i }; });
+  return state.rows.map(function(r, i) { return { row: r, idx: i }; }).filter(function(item) {
+    return [item.row.provinsi, item.row.fasilitas, item.row.sdm, item.row.jumlah].join(" ").toLowerCase().indexOf(q) !== -1;
+  });
+}
+function renderTable() {
+  var body = el("tableBody");
+  body.innerHTML = "";
+  var items = filteredRows();
+  var totalPages = Math.max(1, Math.ceil(items.length / state.perPage));
+  if (state.page > totalPages) state.page = totalPages;
+  var start = (state.page - 1) * state.perPage;
+  var pageItems = items.slice(start, start + state.perPage);
+  el("emptyState").hidden = state.rows.length > 0;
+  el("rangeText").textContent = items.length ? ("Showing " + (start + 1) + " to " + Math.min(start + state.perPage, items.length) + " of " + items.length + " rows") : "";
+  pageItems.forEach(function(item) {
+    var kinds = rowErrorKinds(item.row, item.idx);
+    var tr = document.createElement("tr");
+    tr.className = kinds.length ? "error-row" : "valid-row";
+    [item.row.provinsi, item.row.fasilitas, item.row.sdm, item.row.jumlah].forEach(function(v) {
+      var td = document.createElement("td"); td.textContent = v || "-"; tr.appendChild(td);
+    });
+    var tdStatus = document.createElement("td"); tdStatus.textContent = kinds.length ? "Error" : "Valid"; tr.appendChild(tdStatus);
+    var tdKind = document.createElement("td");
+    var badge = document.createElement("span");
+    badge.className = "badge " + (kinds.length ? "error" : "valid");
+    badge.textContent = kinds.length ? kinds.join(", ") : "Valid";
+    tdKind.appendChild(badge); tr.appendChild(tdKind);
+    body.appendChild(tr);
+  });
+  var pag = el("pagination");
+  pag.innerHTML = "";
+  var prev = document.createElement("button"); prev.textContent = "<"; prev.disabled = state.page <= 1;
+  prev.addEventListener("click", function() { state.page--; renderTable(); });
+  pag.appendChild(prev);
+  for (var p = 1; p <= totalPages; p++) {
+    if (totalPages > 7 && p > 3 && p < totalPages - 1 && Math.abs(p - state.page) > 1) continue;
+    (function(page) {
+      var b = document.createElement("button"); b.textContent = page;
+      if (page === state.page) b.className = "active";
+      b.addEventListener("click", function() { state.page = page; renderTable(); });
+      pag.appendChild(b);
+    })(p);
+  }
+  var next = document.createElement("button"); next.textContent = ">"; next.disabled = state.page >= totalPages;
+  next.addEventListener("click", function() { state.page++; renderTable(); });
+  pag.appendChild(next);
+}
+function esc(s) { return String(s === null || s === undefined ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function detailTable(rows) {
+  if (!rows || !rows.length) return "";
+  var html = '<div style="overflow-x:auto;"><table class="data-table"><thead><tr><th>Provinsi</th><th>Jenis Fasilitas Kesehatan</th><th>Jenis SDM</th><th>Jumlah</th></tr></thead><tbody>';
+  rows.slice(0, 50).forEach(function(b) {
+    html += "<tr><td>" + esc(b.provinsi) + "</td><td>" + esc(b.fasilitas) + "</td><td>" + esc(b.sdm) + "</td><td>" + esc(b.jumlah) + "</td></tr>";
   });
   html += "</tbody></table></div>";
-  if (baris.length > maks) html += `<p class="note">Menampilkan ${maks} dari ${baris.length} baris. Unduh CSV untuk melihat semuanya.</p>`;
+  if (rows.length > 50) html += "<p>Menampilkan 50 dari " + rows.length + " baris.</p>";
   return html;
 }
-
-function tabelBerhalaman(pasangan, kunci, buruk) {
-  const per = PER_HALAMAN;
-  const totalHal = Math.max(1, Math.ceil(pasangan.length / per));
-  let hal = kunci === "data" ? state.halData : state.halBersih;
-  hal = Math.min(Math.max(1, hal), totalHal);
-  if (kunci === "data") state.halData = hal; else state.halBersih = hal;
-  const awal = (hal - 1) * per;
-  const potong = pasangan.slice(awal, awal + per);
-  const html = tabelBaris(potong.map((p) => p.b), {
-    maks: per, status: true, nomorAwal: awal + 1,
-    indeks: potong.map((p) => p.i), buruk,
-  });
-  return html + `<div class="pager">
-    <button class="btn btn-outline" data-pager="${kunci}" data-arah="-1" ${hal <= 1 ? "disabled" : ""}>Sebelumnya</button>
-    <span class="note">Halaman ${hal} dari ${totalHal} — menampilkan ${pasangan.length ? awal + 1 : 0}–${Math.min(awal + per, pasangan.length)} dari ${pasangan.length} baris</span>
-    <button class="btn btn-outline" data-pager="${kunci}" data-arah="1" ${hal >= totalHal ? "disabled" : ""}>Berikutnya</button>
-  </div>`;
-}
-
-function renderTabelData() {
-  const wadah = $("tabel-data");
-  if (!wadah) return;
-  wadah.innerHTML = tabelBerhalaman(saringDenganIndeks(state.baris, state.filterData), "data", barisBermasalah());
-  wadah.querySelectorAll("[data-pager]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.halData += parseInt(btn.dataset.arah, 10);
-      renderTabelData();
-    });
-  });
-}
-
-function renderTabelBersih() {
-  const wadah = $("tabel-bersih");
-  if (!wadah || !state.bersih) return;
-  wadah.innerHTML = tabelBerhalaman(saringDenganIndeks(state.bersih.baris_bersih, state.filterBersih), "bersih", new Set());
-  wadah.querySelectorAll("[data-pager]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.halBersih += parseInt(btn.dataset.arah, 10);
-      renderTabelBersih();
-    });
-  });
-}
-
-function terapkanHasil(data, nama, file) {
-  state.csv = data.csv || null;
-  state.file = file || null;
-  state.isXlsx = !!file;
-  state.nama = nama;
-  state.laporan = data.laporan;
-  state.baris = data.baris;
-  state.bersih = null;
-  state.filterData = "";
-  state.filterBersih = "";
-  state.halData = 1;
-  state.halBersih = 1;
-  $("bersih-hasil").innerHTML = "";
-  tampilPesan("", "");
-  tampilkanData();
-  tampilkanPeriksa();
-  $("bersih-awal").innerHTML = "";
-  $("bersih-panel").classList.remove("hidden");
-  perbaruiLangkah();
-}
-
-async function muatDariTeks(csvText, nama) {
-  tampilPesan("Memeriksa data&hellip;", "loading");
-  setSedang($("btn-dummy"), true);
-  setSedang($("btn-asli"), true);
-  try {
-    const res = await fetch("/api/periksa-csv", { method: "POST", headers: { "Content-Type": "text/csv" }, body: csvText });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "Gagal memeriksa data.");
-    data.csv = csvText;
-    terapkanHasil(data, nama, null);
-  } catch (e) {
-    tampilPesan("Gagal memuat data: " + esc(e.message), "error");
-  } finally {
-    setSedang($("btn-dummy"), false);
-    setSedang($("btn-asli"), false);
-  }
-}
-
-async function muatDariXlsx(file) {
-  tampilPesan("Memeriksa data&hellip;", "loading");
-  setSedang($("file"), true);
-  try {
-    const form = new FormData();
-    form.append("file", file);
-    const res = await fetch("/api/periksa", { method: "POST", body: form });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "Gagal memeriksa data.");
-    terapkanHasil(data, file.name, file);
-  } catch (e) {
-    tampilPesan("Gagal memuat data: " + esc(e.message), "error");
-  } finally {
-    setSedang($("file"), false);
-  }
-}
-
-function tampilkanData() {
-  const l = state.laporan;
-  $("data-tampil").innerHTML = `
-    <div class="panel"><h2>Data yang dimasukkan: ${esc(state.nama)}</h2>
-    <div class="metrics">
-      ${kartuMetrik("Jumlah Baris", l.baris)}
-      ${kartuMetrik("Jumlah Kolom", l.kolom.length)}
-      ${kartuMetrik("Total Kesalahan", l.total_kesalahan, l.total_kesalahan ? "bad" : "ok")}
-    </div>
-    <p>Kolom: ${l.kolom.map(esc).join(", ")}</p>
-    <div class="field" style="max-width:420px; margin-bottom:12px">
-      <label for="filter-data">Cari di tabel</label>
-      <input type="search" id="filter-data" placeholder="Cari provinsi, fasilitas, atau SDM…" value="${esc(state.filterData)}">
-    </div>
-    <div id="tabel-data"></div>
-    </div>`;
-  $("filter-data").addEventListener("input", (e) => {
-    state.filterData = e.target.value;
-    state.halData = 1;
-    renderTabelData();
-  });
-  renderTabelData();
-}
-
-function tampilkanPeriksa() {
-  const l = state.laporan;
-  const buruk = barisBermasalah();
-  const valid = l.baris - buruk.size;
-  const persenValid = l.baris ? Math.round((valid / l.baris) * 100) : 0;
-  const jenis = [
-    ["Nilai Kosong", l.missing_total],
-    ["Baris Duplikat", l.duplikat],
-    ["Masalah Format", l.format_total],
-    ["Tipe Tidak Sesuai", l.tipe_total],
-    ["Nilai Tidak Valid", l.invalid_total],
+function renderDetail() {
+  var wrap = el("detailBody");
+  if (!wrap) return;
+  var lap = state.laporan;
+  if (!lap) { wrap.innerHTML = "<p>Belum ada data. Unggah file atau muat contoh terlebih dahulu.</p>"; return; }
+  var html = "";
+  var jenis = [
+    ["Nilai Kosong", lap.missing_total],
+    ["Baris Duplikat", lap.duplikat],
+    ["Masalah Format", lap.format_total],
+    ["Tipe Tidak Sesuai", lap.tipe_total],
+    ["Nilai Tidak Valid", lap.invalid_total]
   ];
-  const maksJenis = Math.max(1, ...jenis.map(([, n]) => n));
-
-  let html = `<div class="panel"><h2>Ringkasan validasi</h2>
-    <div class="metrics">
-      ${kartuMetrik("Total Baris", l.baris)}
-      ${kartuMetrik("Baris Valid", valid, valid === l.baris ? "ok" : "")}
-      ${kartuMetrik("Baris Bermasalah", buruk.size, buruk.size ? "bad" : "ok")}
-      ${kartuMetrik("Persentase Valid", persenValid + "%", persenValid === 100 ? "ok" : "")}
-    </div>
-    <div class="bar-valid" role="img" aria-label="${persenValid} persen baris valid"><span style="width:${persenValid}%"></span></div>
-    <p class="note">${persenValid}% baris valid, ${100 - persenValid}% bermasalah.</p>
-    </div>`;
-
-  html += `<div class="panel"><h2>Galat per jenis</h2>`;
-  jenis.forEach(([nama, n]) => {
-    const lebar = Math.round((n / maksJenis) * 100);
-    html += `<div class="jenis-galat"><span>${esc(nama)}</span><div class="bar-mini"><span style="width:${lebar}%"></span></div><strong>${n}</strong></div>`;
+  var maksJenis = Math.max.apply(null, jenis.map(function(p) { return p[1]; }).concat([1]));
+  html += "<h3>Galat per jenis</h3>";
+  jenis.forEach(function(pair) {
+    var lebar = Math.round((pair[1] / maksJenis) * 100);
+    html += '<div class="mini-bar"><span>' + esc(pair[0]) + '</span><div class="track"><span style="width:' + lebar + '%"></span></div><strong>' + pair[1] + "</strong></div>";
   });
-  html += `</div>`;
-
-  const perSdm = {};
-  state.baris.forEach((b) => {
-    const k = b.sdm || "Tidak diketahui";
+  var perSdm = {};
+  state.rows.forEach(function(b) {
+    var k = b.sdm || "Tidak diketahui";
     if (!perSdm[k]) perSdm[k] = { total: 0, baris: 0 };
-    const n = parseFloat(String(b.jumlah).replace(",", "."));
-    if (!Number.isNaN(n)) perSdm[k].total += n;
+    var n = parseFloat(String(b.jumlah).replace(",", "."));
+    if (!isNaN(n)) perSdm[k].total += n;
     perSdm[k].baris += 1;
   });
-  const daftarSdm = Object.entries(perSdm).sort((a, b) => b[1].total - a[1].total);
-  const maksSdm = Math.max(1, ...daftarSdm.map(([, v]) => v.total));
-  html += `<div class="panel"><h2>Ringkasan per Jenis SDM</h2>`;
-  daftarSdm.forEach(([nama, v]) => {
-    const lebar = Math.round((v.total / maksSdm) * 100);
-    html += `<div class="jenis-galat"><span>${esc(nama)}</span><div class="bar-mini teal"><span style="width:${lebar}%"></span></div><strong>${v.total.toLocaleString("id-ID")}</strong></div>
-    <p class="note" style="margin: 0 0 8px;">${v.baris} baris</p>`;
+  var daftarSdm = Object.keys(perSdm).map(function(k) { return [k, perSdm[k]]; }).sort(function(a, b) { return b[1].total - a[1].total; });
+  var maksSdm = Math.max.apply(null, daftarSdm.map(function(p) { return p[1].total; }).concat([1]));
+  html += "<h3>Ringkasan per Jenis SDM</h3>";
+  daftarSdm.forEach(function(pair) {
+    var lebar = Math.round((pair[1].total / maksSdm) * 100);
+    html += '<div class="mini-bar"><span>' + esc(pair[0]) + '</span><div class="track teal"><span style="width:' + lebar + '%"></span></div><strong>' + pair[1].total.toLocaleString("id-ID") + "</strong></div><p>" + pair[1].baris + " baris</p>";
   });
-  html += `</div>`;
-
-  html += `<div class="metrics">
-    ${kartuMetrik("Baris", l.baris)}
-    ${kartuMetrik("Nilai Kosong", l.missing_total, l.missing_total ? "bad" : "ok")}
-    ${kartuMetrik("Baris Duplikat", l.duplikat, l.duplikat ? "bad" : "ok")}
-    ${kartuMetrik("Nilai Tidak Valid", l.invalid_total, l.invalid_total ? "bad" : "ok")}
-    ${kartuMetrik("Masalah Format", l.format_total, l.format_total ? "bad" : "ok")}
-    ${kartuMetrik("Tipe Tidak Sesuai", l.tipe_total, l.tipe_total ? "bad" : "ok")}
-  </div>`;
-
-  const miss = l.missing_per_kolom.filter(([, n]) => n > 0);
-  html += `<div class="panel"><h2>Nilai kosong per kolom</h2>`;
-  html += miss.length ? "<ul>" + miss.map(([k, n]) => `<li>${esc(k)}: ${n} nilai kosong</li>`).join("") + "</ul>"
-    : '<div class="success">Tidak ada nilai kosong.</div>';
-  html += `</div>`;
-
-  html += `<div class="panel"><h2>Data duplikat</h2>`;
-  if (l.duplikat > 0) {
-    html += `<p>Ada ${l.duplikat} baris duplikat.</p>` + tabelBaris(l.duplikat_grup_baris.map((i) => state.baris[i]), { maks: 50 });
-  } else html += '<div class="success">Tidak ada baris duplikat.</div>';
-  html += `</div>`;
-
-  html += `<div class="panel"><h2>Format tidak konsisten</h2>`;
-  if (l.format_grup.length) {
-    html += "<ul>" + l.format_grup.map((g) => `<li>Kolom <strong>${esc(g.kolom)}</strong>: nilai yang sama ditulis berbeda: ${g.bentuk.map(esc).join(", ")}</li>`).join("") + "</ul>";
-  } else html += '<div class="success">Format sudah konsisten.</div>';
-  html += `</div>`;
-
-  html += `<div class="panel"><h2>Tipe data tidak sesuai</h2>`;
-  if (l.tipe_per_kolom.length) {
-    l.tipe_per_kolom.forEach(([k, idx]) => {
-      html += `<p>Kolom <strong>${esc(k)}</strong>: ${idx.length} nilai teks yang seharusnya angka.</p>` + tabelBaris(idx.map((i) => state.baris[i]), { maks: 50 });
+  var miss = (lap.missing_per_kolom || []).filter(function(p) { return p[1] > 0; });
+  html += "<h3>Nilai kosong per kolom</h3>";
+  html += miss.length ? "<ul>" + miss.map(function(p) { return "<li>" + esc(p[0]) + ": " + p[1] + " nilai kosong</li>"; }).join("") + "</ul>" : '<p class="ok-text">Tidak ada nilai kosong.</p>';
+  html += "<h3>Data duplikat</h3>";
+  if (lap.duplikat > 0) {
+    html += "<p>Ada " + lap.duplikat + " baris duplikat.</p>" + detailTable((lap.duplikat_grup_baris || []).map(function(i) { return state.rows[i]; }).filter(Boolean));
+  } else { html += '<p class="ok-text">Tidak ada baris duplikat.</p>'; }
+  html += "<h3>Format tidak konsisten</h3>";
+  if ((lap.format_grup || []).length) {
+    html += "<ul>" + lap.format_grup.map(function(g) { return "<li>Kolom <strong>" + esc(g.kolom) + "</strong>: nilai yang sama ditulis berbeda: " + g.bentuk.map(esc).join(", ") + "</li>"; }).join("") + "</ul>";
+  } else { html += '<p class="ok-text">Format sudah konsisten.</p>'; }
+  html += "<h3>Tipe data tidak sesuai</h3>";
+  if ((lap.tipe_per_kolom || []).length) {
+    lap.tipe_per_kolom.forEach(function(pair) {
+      html += "<p>Kolom <strong>" + esc(pair[0]) + "</strong>: " + pair[1].length + " nilai teks yang seharusnya angka.</p>" + detailTable(pair[1].map(function(i) { return state.rows[i]; }).filter(Boolean));
     });
-  } else html += '<div class="success">Tipe data sudah sesuai.</div>';
-  html += `</div>`;
-
-  html += `<div class="panel"><h2>Nilai tidak valid</h2>`;
-  if (l.invalid_per_kolom.length) {
-    l.invalid_per_kolom.forEach(([k, idx]) => {
-      html += `<p>Kolom <strong>${esc(k)}</strong>: ${idx.length} nilai negatif.</p>` + tabelBaris(idx.map((i) => state.baris[i]), { maks: 50 });
+  } else { html += '<p class="ok-text">Tipe data sudah sesuai.</p>'; }
+  html += "<h3>Nilai tidak valid</h3>";
+  if ((lap.invalid_per_kolom || []).length) {
+    lap.invalid_per_kolom.forEach(function(pair) {
+      html += "<p>Kolom <strong>" + esc(pair[0]) + "</strong>: " + pair[1].length + " nilai negatif.</p>" + detailTable(pair[1].map(function(i) { return state.rows[i]; }).filter(Boolean));
     });
-  } else html += '<div class="success">Tidak ada nilai tidak valid.</div>';
-  html += `</div>`;
-
-  $("periksa-tampil").innerHTML = html;
+  } else { html += '<p class="ok-text">Tidak ada nilai tidak valid.</p>'; }
+  wrap.innerHTML = html;
 }
-
-async function jalankanBersih() {
-  if (!state.laporan) return;
-  tampilPesan("Membersihkan data&hellip;", "loading");
-  setSedang($("btn-bersih"), true);
+function renderAll() { renderSummary(); renderTable(); renderDetail(); }
+function updateLangkah() {
+  var items = document.querySelectorAll("#langkah li");
+  if (!items.length) return;
+  items.forEach(function(li) { li.classList.remove("active", "done"); });
+  if (!state.laporan) { items[0].classList.add("active"); }
+  else if (!state.cleaned) { items[0].classList.add("done"); items[1].classList.add("active"); }
+  else { items[0].classList.add("done"); items[1].classList.add("done"); items[2].classList.add("done"); }
+}
+function setData(laporan, baris) {
+  state.laporan = laporan; state.rows = baris; state.page = 1; state.cleaned = null; state.showingClean = false;
+  updateLangkah();
+  el("transformResult").hidden = true;
+  renderAll();
+}
+function handlePeriksa(data) { setData(data.laporan, data.baris); }
+async function periksaCsv(text) {
+  var res = await fetch("/api/periksa-csv", { method: "POST", headers: { "Content-Type": "text/csv; charset=utf-8" }, body: text });
+  if (!res.ok) { var err = await res.json().catch(function() { return {}; }); throw new Error(err.error || ("Gagal memeriksa data, status " + res.status)); }
+  handlePeriksa(await res.json());
+}
+async function periksaMultipart(file) {
+  var form = new FormData(); form.append("file", file);
+  var res = await fetch("/api/periksa", { method: "POST", body: form });
+  if (!res.ok) { var err = await res.json().catch(function() { return {}; }); throw new Error(err.error || ("Gagal memeriksa data, status " + res.status)); }
+  handlePeriksa(await res.json());
+}
+async function loadContoh(kind) {
+  showError("uploadError", "");
   try {
-    const strategi = $("strategi").value;
-    let res;
-    if (state.isXlsx && state.file) {
-      const form = new FormData();
-      form.append("file", state.file);
-      form.append("strategi", strategi);
-      res = await fetch("/api/bersihkan", { method: "POST", body: form });
+    var res = await fetch("/api/contoh/" + kind);
+    if (!res.ok) throw new Error("Gagal memuat contoh, status " + res.status);
+    var text = await res.text();
+    state.fileName = kind === "dummy" ? "data_dummy_kelompok1.csv" : "data_asli_kelompok1.csv";
+    state.fileText = text; state.fileObject = null; state.uploadKind = "csv";
+    el("fileInfo").hidden = false; el("fileName").textContent = state.fileName; el("fileOk").textContent = "Tervalidasi";
+    await periksaCsv(text);
+  } catch (e) { showError("uploadError", e.message); }
+}
+async function handleFile(file) {
+  if (!file) return;
+  showError("uploadError", "");
+  state.fileName = file.name; state.fileObject = file;
+  el("fileInfo").hidden = false; el("fileName").textContent = file.name + " (" + (file.size / 1024).toFixed(1) + " KB)"; el("fileOk").textContent = "Tervalidasi";
+  try {
+    if (/\.csv$/i.test(file.name)) {
+      var text = await file.text(); state.fileText = text; state.uploadKind = "csv";
+      await periksaCsv(text);
     } else {
-      res = await fetch("/api/bersihkan-csv?strategi=" + encodeURIComponent(strategi), {
-        method: "POST", headers: { "Content-Type": "text/csv" }, body: state.csv,
-      });
+      state.fileText = ""; state.uploadKind = "xlsx";
+      await periksaMultipart(file);
     }
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "Gagal membersihkan data.");
-    state.bersih = data;
-    state.filterBersih = "";
-    state.halBersih = 1;
-    tampilPesan("Pembersihan selesai.", "success");
-    const s = data.sebelum, a = data.sesudah;
-    $("bersih-hasil").innerHTML = `
-      <div class="panel"><h2>Sebelum dan sesudah pembersihan</h2>
-      <div class="metrics">
-        ${kartuMetrik("Baris", s.baris + " ke " + a.baris)}
-        ${kartuMetrik("Nilai Kosong", s.missing_total + " ke " + a.missing_total, a.missing_total ? "bad" : "ok")}
-        ${kartuMetrik("Baris Duplikat", s.duplikat + " ke " + a.duplikat, a.duplikat ? "bad" : "ok")}
-        ${kartuMetrik("Total Kesalahan", s.total_kesalahan + " ke " + a.total_kesalahan, a.total_kesalahan ? "bad" : "ok")}
-      </div>
-      <h2>Perubahan yang dilakukan</h2>
-      <ul class="log">${data.log.map((x) => `<li>${ikonCentang}${esc(x)}</li>`).join("")}</ul>
-      <h2>Data setelah dibersihkan</h2>
-      <div class="field" style="max-width:420px; margin-bottom:12px">
-        <label for="filter-bersih">Cari di tabel</label>
-        <input type="search" id="filter-bersih" placeholder="Cari provinsi, fasilitas, atau SDM…">
-      </div>
-      <div id="tabel-bersih"></div>
-      <div class="row" style="margin-top:12px">
-        <button class="btn btn-outline" id="btn-unduh-bersih">Unduh dataset hasil pembersihan (CSV)</button>
-      </div>
-      </div>`;
-    $("filter-bersih").addEventListener("input", (e) => {
-      state.filterBersih = e.target.value;
-      state.halBersih = 1;
-      renderTabelBersih();
-    });
-    renderTabelBersih();
-    $("btn-unduh-bersih").addEventListener("click", () => unduhTeks(data.csv_bersih, "data_bersih_kelompok1.csv", "text/csv"));
-    perbaruiLangkah();
-  } catch (e) {
-    tampilPesan("Gagal membersihkan data: " + esc(e.message), "error");
-  } finally {
-    setSedang($("btn-bersih"), false);
-  }
+  } catch (e) { showError("uploadError", e.message); }
 }
-
-function unduhTeks(teks, nama, tipe) {
-  const blob = new Blob([teks], { type: tipe + ";charset=utf-8" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = nama;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-}
-
-async function buatDummy() {
-  tampilPesan("Membuat data dummy&hellip;", "loading");
-  setSedang($("btn-dummy-buat"), true);
+async function runTransformation() {
+  showError("uploadError", "");
+  if (!state.rows.length && !state.fileText && !state.fileObject) { showError("uploadError", "Unggah file atau muat contoh terlebih dahulu."); return; }
+  var strategi = el("strategiSelect").value; state.strategi = strategi;
+  var btn = el("runBtn"); btn.disabled = true; btn.textContent = "Running...";
   try {
-    const body = {
-      missing: parseInt($("d-missing").value || "0", 10),
-      duplikat: parseInt($("d-dup").value || "0", 10),
-      format: parseInt($("d-format").value || "0", 10),
-      tipe: parseInt($("d-tipe").value || "0", 10),
-      invalid: parseInt($("d-invalid").value || "0", 10),
-      seed: 42,
-    };
-    const res = await fetch("/api/dummy", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "Gagal membuat data dummy.");
-    tampilPesan("", "");
-    const l = data.laporan;
-    $("dummy-hasil").innerHTML = `
-      <div class="panel"><h2>Data dummy yang dibuat (${data.baris.length} baris)</h2>
-      <div class="metrics">
-        ${kartuMetrik("Nilai Kosong", l.missing_total)}
-        ${kartuMetrik("Baris Duplikat", l.duplikat)}
-        ${kartuMetrik("Masalah Format", l.format_total)}
-        ${kartuMetrik("Tipe Tidak Sesuai", l.tipe_total)}
-        ${kartuMetrik("Nilai Tidak Valid", l.invalid_total)}
-      </div>
-      ${tabelBaris(data.baris, { maks: 100 })}
-      <h2>Dokumentasi kesalahan</h2>
-      <ul class="log">${data.dokumentasi.map((x) => `<li>${ikonCentang}${esc(x)}</li>`).join("")}</ul>
-      <div class="row" style="margin-top:12px">
-        <button class="btn btn-outline" id="btn-unduh-dummy">Unduh data dummy (CSV)</button>
-        <button class="btn btn-outline" id="btn-unduh-dok">Unduh dokumentasi dummy (TXT)</button>
-      </div>
-      </div>`;
-    $("btn-unduh-dummy").addEventListener("click", () => unduhTeks(data.csv, "data_dummy_kelompok1.csv", "text/csv"));
-    $("btn-unduh-dok").addEventListener("click", () => unduhTeks("DOKUMENTASI DATA DUMMY\n\n" + data.dokumentasi.join("\n") + "\n", "dokumentasi_dummy.txt", "text/plain"));
-  } catch (e) {
-    tampilPesan("Gagal membuat data dummy: " + esc(e.message), "error");
-  } finally {
-    setSedang($("btn-dummy-buat"), false);
-  }
-}
-
-document.querySelectorAll(".tabs button").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", "false"));
-    btn.setAttribute("aria-selected", "true");
-    ["tab-data", "tab-periksa", "tab-bersih", "tab-dummy"].forEach((id) => $(id).classList.add("hidden"));
-    $(btn.dataset.tab).classList.remove("hidden");
-  });
-});
-
-$("file").addEventListener("change", async (e) => {
-  const f = e.target.files[0];
-  if (!f) return;
-  if (f.name.toLowerCase().endsWith(".xlsx")) {
-    muatDariXlsx(f);
-  } else {
-    const teks = await f.text();
-    muatDariTeks(teks, f.name);
-  }
-});
-$("btn-dummy").addEventListener("click", async () => {
-  const teks = await (await fetch("/api/contoh/dummy")).text();
-  muatDariTeks(teks, "data_dummy_kelompok1.csv");
-});
-$("btn-asli").addEventListener("click", async () => {
-  const teks = await (await fetch("/api/contoh/asli")).text();
-  muatDariTeks(teks, "data_asli_kelompok1.csv");
-});
-$("btn-bersih").addEventListener("click", jalankanBersih);
-$("btn-dummy-buat").addEventListener("click", buatDummy);
-
-// Versi aplikasi dari /health, tampil di banner.
-fetch("/health")
-  .then((r) => r.json())
-  .then((d) => {
-    if (d && d.versi) {
-      const el = $("versi");
-      el.textContent = "Versi " + d.versi;
-      el.style.display = "inline-block";
+    var data;
+    if (state.uploadKind === "xlsx" && state.fileObject) {
+      var form = new FormData(); form.append("file", state.fileObject); form.append("strategi", strategi);
+      var res = await fetch("/api/bersihkan", { method: "POST", body: form });
+      if (!res.ok) { var e1 = await res.json().catch(function() { return {}; }); throw new Error(e1.error || ("Gagal membersihkan data, status " + res.status)); }
+      data = await res.json();
+    } else {
+      var res2 = await fetch("/api/bersihkan-csv?strategi=" + encodeURIComponent(strategi), { method: "POST", headers: { "Content-Type": "text/csv; charset=utf-8" }, body: state.fileText });
+      if (!res2.ok) { var e2 = await res2.json().catch(function() { return {}; }); throw new Error(e2.error || ("Gagal membersihkan data, status " + res2.status)); }
+      data = await res2.json();
     }
-  })
-  .catch(() => {});
-
-// Muat data contoh otomatis lewat ?contoh=dummy atau ?contoh=asli,
-// sama seperti aplikasi Streamlit sebelumnya.
-const contohParam = new URLSearchParams(location.search).get("contoh");
-if (contohParam === "dummy" || contohParam === "asli") {
-  fetch("/api/contoh/" + contohParam)
-    .then((r) => r.text())
-    .then((teks) => muatDariTeks(teks, contohParam === "dummy" ? "data_dummy_kelompok1.csv" : "data_asli_kelompok1.csv"));
+    state.cleaned = data.baris_bersih; state.cleanLaporan = data.sesudah; state.cleanCsv = data.csv_bersih;
+    el("transformResult").hidden = false;
+    el("beforeErrors").textContent = data.sebelum.total_kesalahan;
+    el("afterErrors").textContent = data.sesudah.total_kesalahan;
+    el("beforeMissing").textContent = data.sebelum.missing_total;
+    el("afterMissing").textContent = data.sesudah.missing_total;
+    el("beforeDuplikat").textContent = data.sebelum.duplikat;
+    el("afterDuplikat").textContent = data.sesudah.duplikat;
+    el("beforeRows").textContent = data.sebelum.baris;
+    el("afterRows").textContent = data.sesudah.baris;
+    el("transformLog").innerHTML = (data.log || []).map(function(x) { return "<li>" + esc(x) + "</li>"; }).join("");
+    updateLangkah();
+    el("lastRun").textContent = "Today, " + new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+    el("lastRunStatus").textContent = "Completed";
+  } catch (e) { showError("uploadError", e.message); }
+  btn.disabled = false; btn.textContent = "Run Transformation";
 }
+async function buatDummy() {
+  showError("dummyError", "");
+  var payload = {
+    missing: parseInt(el("dummyMissing").value, 10) || 0,
+    duplikat: parseInt(el("dummyDuplikat").value, 10) || 0,
+    format: parseInt(el("dummyFormat").value, 10) || 0,
+    tipe: parseInt(el("dummyTipe").value, 10) || 0,
+    invalid: parseInt(el("dummyInvalid").value, 10) || 0,
+    seed: parseInt(el("dummySeed").value, 10) || 42
+  };
+  try {
+    var res = await fetch("/api/dummy", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    if (!res.ok) { var err = await res.json().catch(function() { return {}; }); throw new Error(err.error || ("Gagal membuat data dummy, status " + res.status)); }
+    var data = await res.json();
+    state.fileName = "data_dummy_kelompok1.csv"; state.fileText = data.csv; state.uploadKind = "csv";
+    state.dummyCsv = data.csv; state.dummyDokumentasi = data.dokumentasi || [];
+    el("fileInfo").hidden = false; el("fileName").textContent = state.fileName; el("fileOk").textContent = "Tervalidasi";
+    var l = data.laporan;
+    el("dummyResult").innerHTML = "<h3>Data dummy yang dibuat (" + data.baris.length + " baris)</h3>"
+      + "<p>Nilai kosong: " + l.missing_total + " &nbsp; Duplikat: " + l.duplikat + " &nbsp; Format: " + l.format_total + " &nbsp; Tipe: " + l.tipe_total + " &nbsp; Tidak valid: " + l.invalid_total + "</p>"
+      + "<h3>Dokumentasi kesalahan</h3><ul class=\"log-list\">" + (data.dokumentasi || []).map(function(x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>"
+      + '<div class="row" style="margin-top:10px;"><button type="button" class="btn btn-outline" id="downloadDummyBtn">Unduh data dummy (CSV)</button><button type="button" class="btn btn-outline" id="downloadDokBtn">Unduh dokumentasi dummy (TXT)</button></div>';
+    el("downloadDummyBtn").addEventListener("click", function() { downloadText(state.dummyCsv, "data_dummy_kelompok1.csv", "text/csv"); });
+    el("downloadDokBtn").addEventListener("click", function() { downloadText("DOKUMENTASI DATA DUMMY\n\n" + (state.dummyDokumentasi || []).join("\n") + "\n", "dokumentasi_dummy.txt", "text/plain"); });
+    setData(data.laporan, data.baris);
+  } catch (e) { showError("dummyError", e.message); }
+}
+function downloadText(teks, nama, tipe) {
+  if (!teks) return;
+  var blob = new Blob([teks], { type: tipe + ";charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = nama; a.click();
+  setTimeout(function() { URL.revokeObjectURL(a.href); }, 1000);
+}
+function downloadClean() {
+  if (!state.cleanCsv) return;
+  var blob = new Blob([state.cleanCsv], { type: "text/csv; charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "data_bersih_kelompok1.csv"; a.click();
+  setTimeout(function() { URL.revokeObjectURL(a.href); }, 1000);
+}
+document.addEventListener("DOMContentLoaded", function() {
+  renderMap();
+  renderAll();
+  el("browseBtn").addEventListener("click", function() { el("fileInput").click(); });
+  el("fileInput").addEventListener("change", function(e) { handleFile(e.target.files[0]); });
+  var dz = el("dropZone");
+  dz.addEventListener("dragover", function(e) { e.preventDefault(); dz.classList.add("over"); });
+  dz.addEventListener("dragleave", function() { dz.classList.remove("over"); });
+  dz.addEventListener("drop", function(e) { e.preventDefault(); dz.classList.remove("over"); handleFile(e.dataTransfer.files[0]); });
+  el("loadDummyBtn").addEventListener("click", function() { loadContoh("dummy"); });
+  el("loadAsliBtn").addEventListener("click", function() { loadContoh("asli"); });
+  el("saveMappingBtn").addEventListener("click", function() { el("mappingStatus").textContent = "Mapping tersimpan."; });
+  el("strategiSelect").addEventListener("change", function(e) { state.strategi = e.target.value; });
+  el("runBtn").addEventListener("click", runTransformation);
+  el("buatDummyBtn").addEventListener("click", buatDummy);
+  el("downloadCleanBtn").addEventListener("click", downloadClean);
+  el("showCleanBtn").addEventListener("click", function() {
+    if (!state.cleaned) return;
+    state.rows = state.cleaned; state.laporan = state.cleanLaporan; state.page = 1; state.showingClean = true; renderAll();
+  });
+  el("searchInput").addEventListener("input", function(e) { state.search = e.target.value; state.page = 1; renderTable(); });
+  el("perPageSelect").addEventListener("change", function(e) { state.perPage = parseInt(e.target.value, 10); state.page = 1; renderTable(); });
+  document.querySelectorAll(".sidebar nav button").forEach(function(b) {
+    b.addEventListener("click", function() {
+      document.querySelectorAll(".sidebar nav button").forEach(function(x) { x.classList.remove("active"); });
+      b.classList.add("active");
+    });
+  });
+  fetch("/health").then(function(r) { return r.json(); }).then(function(d) {
+    if (d && d.versi) { var v = el("versi"); v.textContent = "Versi " + d.versi; v.style.display = "inline-block"; }
+  }).catch(function() {});
+  var contohParam = new URLSearchParams(location.search).get("contoh");
+  if (contohParam === "dummy" || contohParam === "asli") { loadContoh(contohParam); }
+  else { loadContoh("dummy"); }
+});
 </script>
 </body>
 </html>
