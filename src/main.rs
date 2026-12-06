@@ -7,10 +7,14 @@ use axum::{
 };
 use inforkesrust::{
     dummy::{PermintaanDummy, buat_dummy},
-    logic::{Baris, Laporan, StrategiMissing, baca_csv, bersihkan_data, periksa_data, tulis_csv},
+    logic::{
+        Baris, Laporan, StrategiMissing, baca_csv, bersihkan_data, periksa_data, tulis_csv,
+        xlsx_ke_csv,
+    },
 };
 use serde::{Deserialize, Serialize};
 use std::{collections::HashMap, net::SocketAddr};
+use tower_http::compression::CompressionLayer;
 
 const CONTOH_ASLI: &str = include_str!("../data/data_asli_kelompok1.csv");
 const CONTOH_DUMMY: &str = include_str!("../data/data_dummy_kelompok1.csv");
@@ -76,8 +80,8 @@ fn bersihkan_dari_teks(teks: &str, strategi: StrategiMissing) -> Result<HasilBer
     })
 }
 
-async fn halaman_utama() -> Html<&'static str> {
-    Html(HALAMAN)
+async fn halaman_utama() -> Response {
+    ([(header::CACHE_CONTROL, "no-cache")], Html(HALAMAN)).into_response()
 }
 
 async fn kesehatan() -> Json<serde_json::Value> {
@@ -92,6 +96,7 @@ async fn contoh_asli() -> Response {
     (
         [
             (header::CONTENT_TYPE, "text/csv; charset=utf-8"),
+            (header::CACHE_CONTROL, "public, max-age=3600"),
             (
                 header::CONTENT_DISPOSITION,
                 "attachment; filename=\"data_asli_kelompok1.csv\"",
@@ -106,6 +111,7 @@ async fn contoh_dummy() -> Response {
     (
         [
             (header::CONTENT_TYPE, "text/csv; charset=utf-8"),
+            (header::CACHE_CONTROL, "public, max-age=3600"),
             (
                 header::CONTENT_DISPOSITION,
                 "attachment; filename=\"data_dummy_kelompok1.csv\"",
@@ -114,6 +120,16 @@ async fn contoh_dummy() -> Response {
         CONTOH_DUMMY,
     )
         .into_response()
+}
+
+/// File yang diunggah: .xlsx dibaca lewat calamine, selain itu dibaca
+/// sebagai teks (CSV). Dipakai kedua handler multipart.
+fn file_ke_teks(nama: &str, bytes: &[u8]) -> Result<String, String> {
+    if nama.to_lowercase().ends_with(".xlsx") {
+        xlsx_ke_csv(bytes)
+    } else {
+        Ok(String::from_utf8_lossy(bytes).into_owned())
+    }
 }
 
 async fn periksa_csv(
@@ -128,8 +144,9 @@ async fn periksa_multipart(
     let mut isi: Option<String> = None;
     while let Ok(Some(field)) = multi.next_field().await {
         if field.name() == Some("file") {
+            let nama = field.file_name().unwrap_or("").to_string();
             let bytes = field.bytes().await.map_err(|e| galat(e.to_string()))?;
-            isi = Some(String::from_utf8_lossy(&bytes).into_owned());
+            isi = Some(file_ke_teks(&nama, &bytes).map_err(galat)?);
         }
     }
     match isi {
@@ -157,8 +174,9 @@ async fn bersihkan_multipart(
     while let Ok(Some(field)) = multi.next_field().await {
         match field.name() {
             Some("file") => {
+                let nama = field.file_name().unwrap_or("").to_string();
                 let bytes = field.bytes().await.map_err(|e| galat(e.to_string()))?;
-                isi = Some(String::from_utf8_lossy(&bytes).into_owned());
+                isi = Some(file_ke_teks(&nama, &bytes).map_err(galat)?);
             }
             Some("strategi") => {
                 let teks = field.text().await.map_err(|e| galat(e.to_string()))?;
@@ -239,7 +257,8 @@ async fn main() {
         .route("/api/bersihkan-csv", post(bersihkan_csv))
         .route("/api/bersihkan", post(bersihkan_multipart))
         .route("/api/bersihkan-contoh", get(bersihkan_contoh_csv))
-        .route("/api/dummy", post(buat_dummy_api));
+        .route("/api/dummy", post(buat_dummy_api))
+        .layer(CompressionLayer::new());
 
     let port: u16 = std::env::var("PORT")
         .ok()

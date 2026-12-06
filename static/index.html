@@ -16,6 +16,9 @@
     --border: #E2E8F0;
     --text: #0F172A;
     --muted: #475569;
+    --red: #B91C1C;
+    --red-bg: #FEF2F2;
+    --red-border: #FECACA;
     --radius: 10px;
   }
   * { box-sizing: border-box; }
@@ -36,6 +39,30 @@
   }
   .banner h1 { color: #FFFFFF; font-size: 24px; line-height: 1.3; margin: 0; font-weight: 700; }
   .banner p { color: #CBD5E1; font-size: 14px; margin: 6px 0 0; }
+  .versi {
+    display: none; margin-top: 10px; font-size: 12px; color: #CBD5E1;
+    border: 1px solid #475569; border-radius: var(--radius); padding: 2px 8px;
+  }
+  .langkah {
+    display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 0 0 8px;
+  }
+  .langkah li {
+    flex: 1; min-width: 170px; display: flex; align-items: center; gap: 8px;
+    padding: 10px 12px; background: var(--panel); border: 1px solid var(--border);
+    color: var(--muted); font-weight: 600;
+  }
+  .langkah li:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+  .langkah li:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+  .langkah li + li { border-left: none; }
+  .langkah .nomor {
+    width: 24px; height: 24px; flex: none; border-radius: 50%;
+    background: #FFFFFF; border: 1px solid var(--border);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 13px;
+  }
+  .langkah li.aktif { color: var(--teal); border-color: var(--teal); background: var(--teal-bg); }
+  .langkah li.aktif .nomor { background: var(--teal); color: #FFFFFF; border-color: var(--teal); }
+  .langkah li.selesai { color: var(--teal); }
+  .langkah li.selesai .nomor { background: var(--teal); color: #FFFFFF; border-color: var(--teal); }
   .tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
   .tabs button {
     background: none; border: none; border-bottom: 2px solid transparent;
@@ -59,7 +86,7 @@
   .btn-outline { background: #FFFFFF; color: var(--teal); border: 1px solid var(--teal); }
   .btn-outline:hover { background: var(--teal-bg); color: var(--teal-dark); }
   label { font-weight: 600; display: block; margin-bottom: 4px; }
-  input[type="file"], input[type="number"], select {
+  input[type="file"], input[type="number"], input[type="search"], select {
     font: inherit; padding: 9px 10px; border: 1px solid var(--border);
     border-radius: var(--radius); background: #FFFFFF; color: var(--text); width: 100%;
   }
@@ -69,17 +96,31 @@
   .metric .label { color: var(--muted); font-size: 13px; }
   .metric .value { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .metric .value.ok { color: var(--teal); }
-  .metric .value.bad { color: #B91C1C; }
+  .metric .value.bad { color: var(--red); }
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
   th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
   th { background: var(--panel); font-weight: 700; }
+  tr.baris-galat td { background: var(--red-bg); }
   .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: #FFFFFF; }
+  .lencana { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: var(--radius); border: 1px solid; white-space: nowrap; }
+  .lencana.ok { color: var(--teal); border-color: var(--teal); background: var(--teal-bg); }
+  .lencana.bad { color: #991B1B; border-color: var(--red-border); background: var(--red-bg); }
+  .bar-valid { display: flex; height: 10px; border-radius: var(--radius); overflow: hidden; background: var(--red-border); margin: 12px 0 4px; }
+  .bar-valid span { background: var(--teal); display: block; }
+  .jenis-galat { display: grid; grid-template-columns: 170px 1fr 56px; gap: 10px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--border); }
+  .jenis-galat:last-child { border-bottom: none; }
+  .jenis-galat strong { text-align: right; font-variant-numeric: tabular-nums; }
+  .bar-mini { height: 8px; background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .bar-mini span { display: block; height: 100%; background: var(--red); }
+  .bar-mini.teal span { background: var(--teal); }
+  .pager { display: flex; gap: 10px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+  .pager .note { flex: 1; }
   .note { color: var(--muted); font-size: 13px; }
   .empty, .error, .success, .loading {
     border-radius: var(--radius); padding: 14px 16px; margin: 12px 0;
   }
   .empty { background: var(--panel); border: 1px solid var(--border); color: var(--muted); }
-  .error { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; }
+  .error { background: var(--red-bg); border: 1px solid var(--red-border); color: #991B1B; }
   .success { background: var(--teal-bg); border: 1px solid #99F6E4; color: #134E4A; }
   .loading { background: var(--panel); border: 1px solid var(--border); color: var(--muted); }
   .hidden { display: none; }
@@ -92,6 +133,7 @@
   @media (max-width: 768px) {
     .banner h1 { font-size: 20px; }
     .wrap { padding: 12px 12px 32px; }
+    .jenis-galat { grid-template-columns: 120px 1fr 44px; }
   }
 </style>
 </head>
@@ -101,7 +143,15 @@
     <h1>Aplikasi Pengolahan Data Kesehatan</h1>
     <p>Informatika Kesehatan &middot; Kelompok 1 &middot; Data SDM Kesehatan SATUSEHAT &middot; Minggu 13</p>
     <p>Anggota: Musa Abdul Jabbar, Muhammad Lintar, Rio Derry, Nabil, Faiz, Zakia</p>
+    <span class="versi" id="versi"></span>
   </div>
+
+  <ol class="langkah" id="langkah" aria-label="Alur pengolahan data">
+    <li data-langkah="1" class="aktif"><span class="nomor">1</span><span class="nama">Muat Data</span></li>
+    <li data-langkah="2"><span class="nomor">2</span><span class="nama">Periksa Data</span></li>
+    <li data-langkah="3"><span class="nomor">3</span><span class="nama">Bersihkan dan Unduh</span></li>
+  </ol>
+  <p class="note" style="margin: 0 0 16px;">Tab Buat Data Dummy adalah alat terpisah untuk membuat data contoh, bukan bagian dari alur di atas.</p>
 
   <div class="tabs" role="tablist" aria-label="Bagian aplikasi">
     <button role="tab" aria-selected="true" data-tab="tab-data">1. Data Masuk</button>
@@ -115,11 +165,11 @@
   <section id="tab-data" role="tabpanel">
     <div class="panel">
       <h2>Sumber data</h2>
-      <p>Unggah dataset CSV dengan kolom Provinsi, Jenis Fasilitas Kesehatan, Jenis SDM, dan Jumlah. Atau muat salah satu data contoh Kelompok 1.</p>
+      <p>Unggah dataset CSV atau Excel (.xlsx) dengan kolom Provinsi, Jenis Fasilitas Kesehatan, Jenis SDM, dan Jumlah. Atau muat salah satu data contoh Kelompok 1.</p>
       <div class="row">
         <div class="field">
-          <label for="file">Upload dataset (CSV)</label>
-          <input type="file" id="file" accept=".csv,text/csv">
+          <label for="file">Upload dataset (CSV atau Excel .xlsx)</label>
+          <input type="file" id="file" accept=".csv,.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
         </div>
       </div>
       <div class="row" style="margin-top:12px">
@@ -130,7 +180,7 @@
     <div class="panel">
       <h2>Cara pakai aplikasi ini</h2>
       <ol class="cara">
-        <li>Muat data di atas (upload file atau pakai data contoh).</li>
+        <li>Muat data di atas (upload file CSV atau Excel, atau pakai data contoh).</li>
         <li>Buka tab Pemeriksaan Data untuk melihat kualitas data.</li>
         <li>Buka tab Pembersihan Data, pilih cara menangani nilai kosong, lalu jalankan pembersihan.</li>
         <li>Unduh dataset hasil pembersihan.</li>
@@ -188,7 +238,12 @@
 
 <script>
 const $ = (id) => document.getElementById(id);
-const state = { csv: null, nama: "", laporan: null, baris: [], bersih: null };
+const PER_HALAMAN = 50;
+const state = {
+  csv: null, file: null, isXlsx: false, nama: "",
+  laporan: null, baris: [], bersih: null,
+  filterData: "", filterBersih: "", halData: 1, halBersih: 1,
+};
 
 const ikonCentang = '<svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#0F766E" stroke-width="1.5"/><path d="M5 8.2l2 2 4-4.4" stroke="#0F766E" stroke-width="1.5" stroke-linecap="round"/></svg>';
 
@@ -198,35 +253,164 @@ function tampilPesan(html, jenis) {
 function esc(s) {
   return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
-function tabelBaris(baris, maks) {
+function kartuMetrik(label, nilai, kelas) {
+  return `<div class="metric"><div class="label">${label}</div><div class="value ${kelas || ""}">${nilai}</div></div>`;
+}
+function setSedang(el, sedang) {
+  if (el) el.disabled = sedang;
+}
+
+/** Indeks baris yang bermasalah: duplikat, tipe, tidak valid, atau ada sel kosong. */
+function barisBermasalah() {
+  const l = state.laporan;
+  if (!l) return new Set();
+  const buruk = new Set(l.duplikat_baris);
+  l.tipe_per_kolom.forEach(([, idx]) => idx.forEach((i) => buruk.add(i)));
+  l.invalid_per_kolom.forEach(([, idx]) => idx.forEach((i) => buruk.add(i)));
+  state.baris.forEach((b, i) => {
+    if ([b.provinsi, b.fasilitas, b.sdm, b.jumlah].some((v) => !String(v ?? "").trim())) buruk.add(i);
+  });
+  return buruk;
+}
+
+function perbaruiLangkah() {
+  const items = document.querySelectorAll("#langkah li");
+  items.forEach((li) => li.classList.remove("aktif", "selesai"));
+  if (!state.laporan) {
+    items[0].classList.add("aktif");
+  } else if (!state.bersih) {
+    items[0].classList.add("selesai");
+    items[1].classList.add("aktif");
+  } else {
+    items[0].classList.add("selesai");
+    items[1].classList.add("selesai");
+    items[2].classList.add("selesai");
+  }
+}
+
+function saringDenganIndeks(baris, kata) {
+  const q = kata.trim().toLowerCase();
+  const semua = baris.map((b, i) => ({ b, i }));
+  if (!q) return semua;
+  return semua.filter(({ b }) => [b.provinsi, b.fasilitas, b.sdm, b.jumlah].join(" ").toLowerCase().includes(q));
+}
+
+function tabelBaris(baris, opsi) {
+  const maks = opsi.maks || 50;
   const tampil = baris.slice(0, maks);
-  let html = '<div class="table-wrap"><table><thead><tr><th>No</th><th>Provinsi</th><th>Jenis Fasilitas Kesehatan</th><th>Jenis SDM</th><th>Jumlah</th></tr></thead><tbody>';
+  let html = '<div class="table-wrap"><table><thead><tr><th>No</th><th>Provinsi</th><th>Jenis Fasilitas Kesehatan</th><th>Jenis SDM</th><th>Jumlah</th>';
+  if (opsi.status) html += "<th>Status</th>";
+  html += "</tr></thead><tbody>";
+  const buruk = opsi.buruk || null;
   tampil.forEach((b, i) => {
-    html += `<tr><td>${i + 1}</td><td>${esc(b.provinsi)}</td><td>${esc(b.fasilitas)}</td><td>${esc(b.sdm)}</td><td>${esc(b.jumlah)}</td></tr>`;
+    const noAsli = opsi.nomorAwal ? opsi.nomorAwal + i : i + 1;
+    const idxAsli = opsi.indeks ? opsi.indeks[i] : i;
+    const galat = buruk ? buruk.has(idxAsli) : false;
+    html += `<tr${galat ? ' class="baris-galat"' : ""}><td>${noAsli}</td><td>${esc(b.provinsi)}</td><td>${esc(b.fasilitas)}</td><td>${esc(b.sdm)}</td><td>${esc(b.jumlah)}</td>`;
+    if (opsi.status) html += `<td>${galat ? '<span class="lencana bad">Bermasalah</span>' : '<span class="lencana ok">Valid</span>'}</td>`;
+    html += "</tr>";
   });
   html += "</tbody></table></div>";
   if (baris.length > maks) html += `<p class="note">Menampilkan ${maks} dari ${baris.length} baris. Unduh CSV untuk melihat semuanya.</p>`;
   return html;
 }
-function kartuMetrik(label, nilai, kelas) {
-  return `<div class="metric"><div class="label">${label}</div><div class="value ${kelas || ""}">${nilai}</div></div>`;
+
+function tabelBerhalaman(pasangan, kunci, buruk) {
+  const per = PER_HALAMAN;
+  const totalHal = Math.max(1, Math.ceil(pasangan.length / per));
+  let hal = kunci === "data" ? state.halData : state.halBersih;
+  hal = Math.min(Math.max(1, hal), totalHal);
+  if (kunci === "data") state.halData = hal; else state.halBersih = hal;
+  const awal = (hal - 1) * per;
+  const potong = pasangan.slice(awal, awal + per);
+  const html = tabelBaris(potong.map((p) => p.b), {
+    maks: per, status: true, nomorAwal: awal + 1,
+    indeks: potong.map((p) => p.i), buruk,
+  });
+  return html + `<div class="pager">
+    <button class="btn btn-outline" data-pager="${kunci}" data-arah="-1" ${hal <= 1 ? "disabled" : ""}>Sebelumnya</button>
+    <span class="note">Halaman ${hal} dari ${totalHal} — menampilkan ${pasangan.length ? awal + 1 : 0}–${Math.min(awal + per, pasangan.length)} dari ${pasangan.length} baris</span>
+    <button class="btn btn-outline" data-pager="${kunci}" data-arah="1" ${hal >= totalHal ? "disabled" : ""}>Berikutnya</button>
+  </div>`;
+}
+
+function renderTabelData() {
+  const wadah = $("tabel-data");
+  if (!wadah) return;
+  wadah.innerHTML = tabelBerhalaman(saringDenganIndeks(state.baris, state.filterData), "data", barisBermasalah());
+  wadah.querySelectorAll("[data-pager]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.halData += parseInt(btn.dataset.arah, 10);
+      renderTabelData();
+    });
+  });
+}
+
+function renderTabelBersih() {
+  const wadah = $("tabel-bersih");
+  if (!wadah || !state.bersih) return;
+  wadah.innerHTML = tabelBerhalaman(saringDenganIndeks(state.bersih.baris_bersih, state.filterBersih), "bersih", new Set());
+  wadah.querySelectorAll("[data-pager]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.halBersih += parseInt(btn.dataset.arah, 10);
+      renderTabelBersih();
+    });
+  });
+}
+
+function terapkanHasil(data, nama, file) {
+  state.csv = data.csv || null;
+  state.file = file || null;
+  state.isXlsx = !!file;
+  state.nama = nama;
+  state.laporan = data.laporan;
+  state.baris = data.baris;
+  state.bersih = null;
+  state.filterData = "";
+  state.filterBersih = "";
+  state.halData = 1;
+  state.halBersih = 1;
+  $("bersih-hasil").innerHTML = "";
+  tampilPesan("", "");
+  tampilkanData();
+  tampilkanPeriksa();
+  $("bersih-awal").innerHTML = "";
+  $("bersih-panel").classList.remove("hidden");
+  perbaruiLangkah();
 }
 
 async function muatDariTeks(csvText, nama) {
   tampilPesan("Memeriksa data&hellip;", "loading");
+  setSedang($("btn-dummy"), true);
+  setSedang($("btn-asli"), true);
   try {
     const res = await fetch("/api/periksa-csv", { method: "POST", headers: { "Content-Type": "text/csv" }, body: csvText });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || "Gagal memeriksa data.");
-    state.csv = csvText; state.nama = nama; state.laporan = data.laporan; state.baris = data.baris; state.bersih = null;
-    $("bersih-hasil").innerHTML = "";
-    tampilPesan("", "");
-    tampilkanData();
-    tampilkanPeriksa();
-    $("bersih-awal").innerHTML = "";
-    $("bersih-panel").classList.remove("hidden");
+    data.csv = csvText;
+    terapkanHasil(data, nama, null);
   } catch (e) {
     tampilPesan("Gagal memuat data: " + esc(e.message), "error");
+  } finally {
+    setSedang($("btn-dummy"), false);
+    setSedang($("btn-asli"), false);
+  }
+}
+
+async function muatDariXlsx(file) {
+  tampilPesan("Memeriksa data&hellip;", "loading");
+  setSedang($("file"), true);
+  try {
+    const form = new FormData();
+    form.append("file", file);
+    const res = await fetch("/api/periksa", { method: "POST", body: form });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Gagal memeriksa data.");
+    terapkanHasil(data, file.name, file);
+  } catch (e) {
+    tampilPesan("Gagal memuat data: " + esc(e.message), "error");
+  } finally {
+    setSedang($("file"), false);
   }
 }
 
@@ -240,14 +424,71 @@ function tampilkanData() {
       ${kartuMetrik("Total Kesalahan", l.total_kesalahan, l.total_kesalahan ? "bad" : "ok")}
     </div>
     <p>Kolom: ${l.kolom.map(esc).join(", ")}</p>
-    ${tabelBaris(state.baris, 100)}
+    <div class="field" style="max-width:420px; margin-bottom:12px">
+      <label for="filter-data">Cari di tabel</label>
+      <input type="search" id="filter-data" placeholder="Cari provinsi, fasilitas, atau SDM…" value="${esc(state.filterData)}">
+    </div>
+    <div id="tabel-data"></div>
     </div>`;
+  $("filter-data").addEventListener("input", (e) => {
+    state.filterData = e.target.value;
+    state.halData = 1;
+    renderTabelData();
+  });
+  renderTabelData();
 }
 
 function tampilkanPeriksa() {
   const l = state.laporan;
-  const miss = l.missing_per_kolom.filter(([, n]) => n > 0);
-  let html = `<div class="metrics">
+  const buruk = barisBermasalah();
+  const valid = l.baris - buruk.size;
+  const persenValid = l.baris ? Math.round((valid / l.baris) * 100) : 0;
+  const jenis = [
+    ["Nilai Kosong", l.missing_total],
+    ["Baris Duplikat", l.duplikat],
+    ["Masalah Format", l.format_total],
+    ["Tipe Tidak Sesuai", l.tipe_total],
+    ["Nilai Tidak Valid", l.invalid_total],
+  ];
+  const maksJenis = Math.max(1, ...jenis.map(([, n]) => n));
+
+  let html = `<div class="panel"><h2>Ringkasan validasi</h2>
+    <div class="metrics">
+      ${kartuMetrik("Total Baris", l.baris)}
+      ${kartuMetrik("Baris Valid", valid, valid === l.baris ? "ok" : "")}
+      ${kartuMetrik("Baris Bermasalah", buruk.size, buruk.size ? "bad" : "ok")}
+      ${kartuMetrik("Persentase Valid", persenValid + "%", persenValid === 100 ? "ok" : "")}
+    </div>
+    <div class="bar-valid" role="img" aria-label="${persenValid} persen baris valid"><span style="width:${persenValid}%"></span></div>
+    <p class="note">${persenValid}% baris valid, ${100 - persenValid}% bermasalah.</p>
+    </div>`;
+
+  html += `<div class="panel"><h2>Galat per jenis</h2>`;
+  jenis.forEach(([nama, n]) => {
+    const lebar = Math.round((n / maksJenis) * 100);
+    html += `<div class="jenis-galat"><span>${esc(nama)}</span><div class="bar-mini"><span style="width:${lebar}%"></span></div><strong>${n}</strong></div>`;
+  });
+  html += `</div>`;
+
+  const perSdm = {};
+  state.baris.forEach((b) => {
+    const k = b.sdm || "Tidak diketahui";
+    if (!perSdm[k]) perSdm[k] = { total: 0, baris: 0 };
+    const n = parseFloat(String(b.jumlah).replace(",", "."));
+    if (!Number.isNaN(n)) perSdm[k].total += n;
+    perSdm[k].baris += 1;
+  });
+  const daftarSdm = Object.entries(perSdm).sort((a, b) => b[1].total - a[1].total);
+  const maksSdm = Math.max(1, ...daftarSdm.map(([, v]) => v.total));
+  html += `<div class="panel"><h2>Ringkasan per Jenis SDM</h2>`;
+  daftarSdm.forEach(([nama, v]) => {
+    const lebar = Math.round((v.total / maksSdm) * 100);
+    html += `<div class="jenis-galat"><span>${esc(nama)}</span><div class="bar-mini teal"><span style="width:${lebar}%"></span></div><strong>${v.total.toLocaleString("id-ID")}</strong></div>
+    <p class="note" style="margin: 0 0 8px;">${v.baris} baris</p>`;
+  });
+  html += `</div>`;
+
+  html += `<div class="metrics">
     ${kartuMetrik("Baris", l.baris)}
     ${kartuMetrik("Nilai Kosong", l.missing_total, l.missing_total ? "bad" : "ok")}
     ${kartuMetrik("Baris Duplikat", l.duplikat, l.duplikat ? "bad" : "ok")}
@@ -256,6 +497,7 @@ function tampilkanPeriksa() {
     ${kartuMetrik("Tipe Tidak Sesuai", l.tipe_total, l.tipe_total ? "bad" : "ok")}
   </div>`;
 
+  const miss = l.missing_per_kolom.filter(([, n]) => n > 0);
   html += `<div class="panel"><h2>Nilai kosong per kolom</h2>`;
   html += miss.length ? "<ul>" + miss.map(([k, n]) => `<li>${esc(k)}: ${n} nilai kosong</li>`).join("") + "</ul>"
     : '<div class="success">Tidak ada nilai kosong.</div>';
@@ -263,7 +505,7 @@ function tampilkanPeriksa() {
 
   html += `<div class="panel"><h2>Data duplikat</h2>`;
   if (l.duplikat > 0) {
-    html += `<p>Ada ${l.duplikat} baris duplikat.</p>` + tabelBaris(l.duplikat_grup_baris.map((i) => state.baris[i]), 50);
+    html += `<p>Ada ${l.duplikat} baris duplikat.</p>` + tabelBaris(l.duplikat_grup_baris.map((i) => state.baris[i]), { maks: 50 });
   } else html += '<div class="success">Tidak ada baris duplikat.</div>';
   html += `</div>`;
 
@@ -276,7 +518,7 @@ function tampilkanPeriksa() {
   html += `<div class="panel"><h2>Tipe data tidak sesuai</h2>`;
   if (l.tipe_per_kolom.length) {
     l.tipe_per_kolom.forEach(([k, idx]) => {
-      html += `<p>Kolom <strong>${esc(k)}</strong>: ${idx.length} nilai teks yang seharusnya angka.</p>` + tabelBaris(idx.map((i) => state.baris[i]), 50);
+      html += `<p>Kolom <strong>${esc(k)}</strong>: ${idx.length} nilai teks yang seharusnya angka.</p>` + tabelBaris(idx.map((i) => state.baris[i]), { maks: 50 });
     });
   } else html += '<div class="success">Tipe data sudah sesuai.</div>';
   html += `</div>`;
@@ -284,7 +526,7 @@ function tampilkanPeriksa() {
   html += `<div class="panel"><h2>Nilai tidak valid</h2>`;
   if (l.invalid_per_kolom.length) {
     l.invalid_per_kolom.forEach(([k, idx]) => {
-      html += `<p>Kolom <strong>${esc(k)}</strong>: ${idx.length} nilai negatif.</p>` + tabelBaris(idx.map((i) => state.baris[i]), 50);
+      html += `<p>Kolom <strong>${esc(k)}</strong>: ${idx.length} nilai negatif.</p>` + tabelBaris(idx.map((i) => state.baris[i]), { maks: 50 });
     });
   } else html += '<div class="success">Tidak ada nilai tidak valid.</div>';
   html += `</div>`;
@@ -293,16 +535,27 @@ function tampilkanPeriksa() {
 }
 
 async function jalankanBersih() {
-  if (!state.csv) return;
+  if (!state.laporan) return;
   tampilPesan("Membersihkan data&hellip;", "loading");
+  setSedang($("btn-bersih"), true);
   try {
     const strategi = $("strategi").value;
-    const res = await fetch("/api/bersihkan-csv?strategi=" + encodeURIComponent(strategi), {
-      method: "POST", headers: { "Content-Type": "text/csv" }, body: state.csv,
-    });
+    let res;
+    if (state.isXlsx && state.file) {
+      const form = new FormData();
+      form.append("file", state.file);
+      form.append("strategi", strategi);
+      res = await fetch("/api/bersihkan", { method: "POST", body: form });
+    } else {
+      res = await fetch("/api/bersihkan-csv?strategi=" + encodeURIComponent(strategi), {
+        method: "POST", headers: { "Content-Type": "text/csv" }, body: state.csv,
+      });
+    }
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || "Gagal membersihkan data.");
     state.bersih = data;
+    state.filterBersih = "";
+    state.halBersih = 1;
     tampilPesan("Pembersihan selesai.", "success");
     const s = data.sebelum, a = data.sesudah;
     $("bersih-hasil").innerHTML = `
@@ -316,14 +569,27 @@ async function jalankanBersih() {
       <h2>Perubahan yang dilakukan</h2>
       <ul class="log">${data.log.map((x) => `<li>${ikonCentang}${esc(x)}</li>`).join("")}</ul>
       <h2>Data setelah dibersihkan</h2>
-      ${tabelBaris(data.baris_bersih, 100)}
+      <div class="field" style="max-width:420px; margin-bottom:12px">
+        <label for="filter-bersih">Cari di tabel</label>
+        <input type="search" id="filter-bersih" placeholder="Cari provinsi, fasilitas, atau SDM…">
+      </div>
+      <div id="tabel-bersih"></div>
       <div class="row" style="margin-top:12px">
         <button class="btn btn-outline" id="btn-unduh-bersih">Unduh dataset hasil pembersihan (CSV)</button>
       </div>
       </div>`;
+    $("filter-bersih").addEventListener("input", (e) => {
+      state.filterBersih = e.target.value;
+      state.halBersih = 1;
+      renderTabelBersih();
+    });
+    renderTabelBersih();
     $("btn-unduh-bersih").addEventListener("click", () => unduhTeks(data.csv_bersih, "data_bersih_kelompok1.csv", "text/csv"));
+    perbaruiLangkah();
   } catch (e) {
     tampilPesan("Gagal membersihkan data: " + esc(e.message), "error");
+  } finally {
+    setSedang($("btn-bersih"), false);
   }
 }
 
@@ -338,6 +604,7 @@ function unduhTeks(teks, nama, tipe) {
 
 async function buatDummy() {
   tampilPesan("Membuat data dummy&hellip;", "loading");
+  setSedang($("btn-dummy-buat"), true);
   try {
     const body = {
       missing: parseInt($("d-missing").value || "0", 10),
@@ -361,7 +628,7 @@ async function buatDummy() {
         ${kartuMetrik("Tipe Tidak Sesuai", l.tipe_total)}
         ${kartuMetrik("Nilai Tidak Valid", l.invalid_total)}
       </div>
-      ${tabelBaris(data.baris, 100)}
+      ${tabelBaris(data.baris, { maks: 100 })}
       <h2>Dokumentasi kesalahan</h2>
       <ul class="log">${data.dokumentasi.map((x) => `<li>${ikonCentang}${esc(x)}</li>`).join("")}</ul>
       <div class="row" style="margin-top:12px">
@@ -373,6 +640,8 @@ async function buatDummy() {
     $("btn-unduh-dok").addEventListener("click", () => unduhTeks("DOKUMENTASI DATA DUMMY\n\n" + data.dokumentasi.join("\n") + "\n", "dokumentasi_dummy.txt", "text/plain"));
   } catch (e) {
     tampilPesan("Gagal membuat data dummy: " + esc(e.message), "error");
+  } finally {
+    setSedang($("btn-dummy-buat"), false);
   }
 }
 
@@ -388,8 +657,12 @@ document.querySelectorAll(".tabs button").forEach((btn) => {
 $("file").addEventListener("change", async (e) => {
   const f = e.target.files[0];
   if (!f) return;
-  const teks = await f.text();
-  muatDariTeks(teks, f.name);
+  if (f.name.toLowerCase().endsWith(".xlsx")) {
+    muatDariXlsx(f);
+  } else {
+    const teks = await f.text();
+    muatDariTeks(teks, f.name);
+  }
 });
 $("btn-dummy").addEventListener("click", async () => {
   const teks = await (await fetch("/api/contoh/dummy")).text();
@@ -401,6 +674,18 @@ $("btn-asli").addEventListener("click", async () => {
 });
 $("btn-bersih").addEventListener("click", jalankanBersih);
 $("btn-dummy-buat").addEventListener("click", buatDummy);
+
+// Versi aplikasi dari /health, tampil di banner.
+fetch("/health")
+  .then((r) => r.json())
+  .then((d) => {
+    if (d && d.versi) {
+      const el = $("versi");
+      el.textContent = "Versi " + d.versi;
+      el.style.display = "inline-block";
+    }
+  })
+  .catch(() => {});
 
 // Muat data contoh otomatis lewat ?contoh=dummy atau ?contoh=asli,
 // sama seperti aplikasi Streamlit sebelumnya.

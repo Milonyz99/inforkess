@@ -149,6 +149,83 @@ pub fn tulis_csv(baris: &[Baris]) -> String {
     keluar
 }
 
+/// Baca file Excel (.xlsx): ambil sheet pertama, baris pertama = header,
+/// petakan kolom berdasarkan nama (tanpa memperhatikan huruf besar/kecil
+/// dan spasi), lalu kembalikan teks CSV yang sama seperti `tulis_csv`.
+/// Kolom di luar keempat kolom wajib diabaikan, sama seperti `baca_csv`.
+pub fn xlsx_ke_csv(data: &[u8]) -> Result<String, String> {
+    use calamine::{Data, Reader, Xlsx};
+    use std::io::Cursor;
+    let mut wb: Xlsx<Cursor<Vec<u8>>> = Xlsx::new(Cursor::new(data.to_vec()))
+        .map_err(|e| format!("File Excel tidak bisa dibaca: {e}"))?;
+    let nama = wb
+        .sheet_names()
+        .into_iter()
+        .next()
+        .ok_or_else(|| "File Excel tidak punya sheet.".to_string())?;
+    let range = wb
+        .worksheet_range(&nama)
+        .map_err(|e| format!("Sheet pertama tidak bisa dibaca: {e}"))?;
+    let mut baris_iter = range.rows();
+    let header: Vec<String> = match baris_iter.next() {
+        Some(r) => r.iter().map(sel_ke_teks).collect(),
+        None => return Err("File Excel kosong.".to_string()),
+    };
+    let mut indeks: HashMap<String, usize> = HashMap::new();
+    for (i, h) in header.iter().enumerate() {
+        indeks.insert(h.trim().to_lowercase(), i);
+    }
+    for kolom in KOLOM {
+        if !indeks.contains_key(&kolom.to_lowercase()) {
+            return Err(format!(
+                "Kolom wajib tidak ditemukan: {kolom}. Kolom yang ada: {}.",
+                header.join(", ")
+            ));
+        }
+    }
+    let mut hasil = Vec::new();
+    for r in baris_iter {
+        if r.iter().all(|c| matches!(c, Data::Empty)) {
+            continue;
+        }
+        let ambil = |kolom: &str| -> String {
+            let i = indeks[&kolom.to_lowercase()];
+            r.get(i).map(sel_ke_teks).unwrap_or_default()
+        };
+        hasil.push(Baris::new(
+            &ambil("Provinsi"),
+            &ambil("Jenis Fasilitas Kesehatan"),
+            &ambil("Jenis SDM"),
+            &ambil("Jumlah"),
+        ));
+    }
+    if hasil.is_empty() {
+        return Err("File Excel tidak punya baris data.".to_string());
+    }
+    Ok(tulis_csv(&hasil))
+}
+
+fn sel_ke_teks(sel: &calamine::Data) -> String {
+    use calamine::Data;
+    match sel {
+        Data::Empty => String::new(),
+        Data::String(s) => s.trim().to_string(),
+        Data::Float(f) => {
+            if f.fract() == 0.0 && f.is_finite() {
+                format!("{}", *f as i64)
+            } else {
+                format!("{f}")
+            }
+        }
+        Data::Int(i) => i.to_string(),
+        Data::Bool(b) => b.to_string(),
+        Data::Error(e) => format!("{e:?}"),
+        Data::DateTime(d) => format!("{d:?}"),
+        Data::DateTimeIso(s) => s.clone(),
+        Data::DurationIso(s) => s.clone(),
+    }
+}
+
 /// Sama seperti `float()` Python: "49.0", "-12", "1.200" lolos; "45 orang"
 /// dan "dua puluh lima" gagal. Rust `f64::from_str` punya perilaku yang sama
 /// untuk nilai-nilai ini.
@@ -747,6 +824,21 @@ mod tests {
         let teks = tulis_csv(&baris);
         let lagi = baca_csv(&teks).unwrap();
         assert_eq!(lagi, baris);
+    }
+
+    #[test]
+    fn xlsx_dibaca_dan_diperiksa_sama_dengan_csv() {
+        let data = include_bytes!("../tests/fixtures/contoh.xlsx");
+        let teks = xlsx_ke_csv(data).unwrap();
+        let baris = baca_csv(&teks).unwrap();
+        assert_eq!(baris.len(), 7);
+        let lap = periksa_data(&baris);
+        assert_eq!(lap.missing_total, 1);
+        assert_eq!(lap.duplikat, 1);
+        assert_eq!(lap.tipe_total, 1);
+        assert_eq!(lap.invalid_total, 1);
+        assert_eq!(lap.format_total, 0);
+        assert_eq!(lap.total_kesalahan, 4);
     }
 
     #[test]
